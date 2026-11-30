@@ -1,0 +1,252 @@
+[
+  {
+    "case": "stand",
+    "terrain": "flat",
+    "commands": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "seed": 42,
+    "payload_kg": 0.1,
+    "simulated_seconds": 10.000000000000163,
+    "failure": null,
+    "collision_pairs": [],
+    "rmse": {
+      "velocity_m_s": 0.0009771562686809612,
+      "yaw_rad_s": 0.0024323570245858408,
+      "pitch_rad": 0.012398375153040346,
+      "height_m": 0.0028350721408863444,
+      "arm_rad": 0.023757871806726692
+    },
+    "passed": true,
+    "kind": "policy_sim2sim"
+  },
+  {
+    "case": "pitch_forward",
+    "terrain": "flat",
+    "commands": [
+      0,
+      0,
+      0,
+      0.2,
+      0
+    ],
+    "seed": 42,
+    "payload_kg": 0.1,
+    "simulated_seconds": 10.000000000000163,
+    "failure": null,
+    "collision_pairs": [],
+    "rmse": {
+      "velocity_m_s": 0.0012106611974104272,
+      "yaw_rad_s": 0.004678845049498336,
+      "pitch_rad": 0.021875715529526506,
+      "height_m": 0.008267143493831959,
+      "arm_rad": 0.023131404857075225
+    },
+    "passed": true,
+    "kind": "policy_sim2sim"
+  },
+  {
+    "case": "pitch_back",
+    "terrain": "flat",
+    "commands": [
+      0,
+      0,
+      0,
+      -0.2,
+      0
+    ],
+    "seed": 42,
+    "payload_kg": 0.1,
+    "simulated_seconds": 10.000000000000163,
+    "failure": null,
+    "collision_pairs": [],
+    "rmse": {
+      "velocity_m_s": 0.0010648673580545423,
+      "yaw_rad_s": 0.001429892536405329,
+      "pitch_rad": 0.05056905285001726,
+      "height_m": 0.0005376002117113428,
+      "arm_rad": 0.024257480366193504
+    },
+    "passed": true,
+    "kind": "policy_sim2sim"
+  },
+  {
+    "case": "lower",
+    "terrain": "flat",
+    "commands": [
+      0,
+      0,
+      0,
+      0,
+      -0.06
+    ],
+    "seed": 42,
+    "payload_kg": 0.1,
+    "simulated_seconds": 10.000000000000163,
+    "failure": null,
+    "collision_pairs": [],
+    "rmse": {
+      "velocity_m_s": 0.0009764004200230688,
+      "yaw_rad_s": 0.00343234653463889,
+      "pitch_rad": 0.007172742498912845,
+      "height_m": 0.01680866780722875,
+      "arm_rad": 0.023662917667416045
+    },
+    "passed": true,
+    "kind": "policy_sim2sim"
+  },
+  {
+    "case": "pose_combined",
+    "terrain": "flat",
+    "commands": [
+      0,
+      0,
+      0,
+      0.15,
+      -0.05
+    ],
+    "seed": 42,
+    "payload_kg": 0.1,
+    "simulated_seconds": 10.000000000000163,
+    "failure": null,
+    "collision_pairs": [],
+    "rmse": {
+      "velocity_m_s": 0.000764626917586865,
+      "yaw_rad_s": 0.0044467309501039914,
+      "pitch_rad": 0.027236372442888384,
+      "height_m": 0.016386054132356224,
+      "arm_rad": 0.023228691061777065
+    },
+    "passed": true,
+    "kind": "policy_sim2sim"
+  },
+  {
+    "case": "forward",
+    "terrain": "flat",
+    "commands": [
+      0.2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "seed": 42,
+    "payload_kg": 0.1,
+    "simulated_seconds": 10.000000000000163,
+    "failure": null,
+    "collision_pairs": [],
+    "rmse": {
+      "velocity_m_s": 0.02584446806274001,
+      "yaw_rad_s": 0.056964514020147954,
+      "pitch_rad": 0.021488425649224305,
+      "height_m": 0.002918391504957254,
+      "arm_rad": 0.02585258284292119
+    },
+    "passed": true,
+    "kind": "policy_sim2sim"
+  },
+  {
+    "case": "backward",
+    "terrain": "flat",
+    "commands": [
+      -0.15,
+      0,
+      0,
+      0,
+      0
+    ],
+    "seed": 42,
+    "payload_kg": 0.1,
+    "simulated_seconds": 10.000000000000163,
+    "failure": null,
+    "collision_pairs": [],
+    "rmse": {
+      "velocity_m_s": 0.029827061183257078,
+      "yaw_rad_s": 0.06646386568104169,
+      "pitch_rad": 0.019928465840139065,
+      "height_m": 0.0032661026829863267,
+      "arm_rad": 0.025615484764247944
+    },
+    "passed": true,
+    "kind": "policy_sim2sim"
+  },
+  {
+    "case": "lateral",
+    "terrain": "flat",
+    "commands": [
+      0,
+      0.1,
+      0,
+      0,
+      0
+    ],
+    "seed": 42,
+    "payload_kg": 0.1,
+    "simulated_seconds": 10.000000000000163,
+    "failure": null,
+    "collision_pairs": [],
+    "rmse": {
+      "velocity_m_s": 0.021057435518935363,
+      "yaw_rad_s": 0.06934565644762765,
+      "pitch_rad": 0.014265582278851762,
+      "height_m": 0.0018717467776173484,
+      "arm_rad": 0.02564036919264721
+    },
+    "passed": true,
+    "kind": "policy_sim2sim"
+  },
+  {
+    "case": "turn",
+    "terrain": "flat",
+    "commands": [
+      0,
+      0,
+      0.2,
+      0,
+      0
+    ],
+    "seed": 42,
+    "payload_kg": 0.1,
+    "simulated_seconds": 10.000000000000163,
+    "failure": null,
+    "collision_pairs": [],
+    "rmse": {
+      "velocity_m_s": 0.028320648111809576,
+      "yaw_rad_s": 0.07011238004877487,
+      "pitch_rad": 0.01680093509151079,
+      "height_m": 0.0019185154653272739,
+      "arm_rad": 0.025890967382831247
+    },
+    "passed": true,
+    "kind": "policy_sim2sim"
+  },
+  {
+    "case": "walk_pose",
+    "terrain": "flat",
+    "commands": [
+      0.1,
+      0,
+      0.1,
+      0.1,
+      -0.03
+    ],
+    "seed": 42,
+    "payload_kg": 0.1,
+    "simulated_seconds": 10.000000000000163,
+    "failure": null,
+    "collision_pairs": [],
+    "rmse": {
+      "velocity_m_s": 0.027012047441437592,
+      "yaw_rad_s": 0.052409484497830026,
+      "pitch_rad": 0.04356001576761201,
+      "height_m": 0.0030631222585976127,
+      "arm_rad": 0.025417575757331244
+    },
+    "passed": true,
+    "kind": "policy_sim2sim"
+  }
+]
