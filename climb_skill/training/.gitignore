@@ -1,0 +1,6 @@
+logs/
+outputs/
+*.log
+*.egg-info/
+__pycache__/
+*.pyc

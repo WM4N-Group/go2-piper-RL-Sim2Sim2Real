@@ -31,7 +31,13 @@
 │   └── isaac_climb.py       # Isaac Lab 完全独立视觉爬楼梯仿真（无需 Isaaclab_Parkour）
 ├── tests/
 │   └── test_climb_skill.py  # 单元测试 + MuJoCo Sim2Sim 端到端验收
-└── reports/                 # 实测报告与演示视频（MuJoCo 带实时深度画中画 + Isaac 演示）
+├── reports/                 # 实测报告与演示视频（MuJoCo 带实时深度画中画 + Isaac 演示）
+└── training/                # 自包含 Isaac Lab 训练与视觉蒸馏工程（含新“通用爬升 10~35cm”任务与热启动权重）
+    ├── parkour_isaaclab/    # 地形生成器（楼梯 + 通用多形态爬升）、MDP 奖励/引导/事件
+    ├── parkour_tasks/       # Gym 任务注册（Isaac-Stairs-* 与 Isaac-GeneralClimb-*）
+    ├── scripts/rsl_rl/      # train.py（支持 --warm_start / --init_depth_checkpoint）、play.py、exporter.py
+    ├── checkpoints/         # 老师与学生最终热启动权重（Git LFS）
+    └── README.md            # 详细训练配置与一键启动命令
 ```
 
 ---
