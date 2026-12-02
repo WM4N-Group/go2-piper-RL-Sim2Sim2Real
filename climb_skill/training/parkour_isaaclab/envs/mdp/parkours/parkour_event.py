@@ -177,7 +177,23 @@ class ParkourEvent(ParkourTerm):
     def _update_command(self):
         """Re-target the current goal position to the current root state."""
         robot_root_pos_w = self.robot.data.root_pos_w[:, :2] - self.env_origins[:, :2]
-        passed_goal_x = robot_root_pos_w[:, 0] >= (self.cur_goals[:, 0] - 0.20)
+        v_scale = self.terrain.cfg.terrain_generator.vertical_scale
+        cur_goal_heights_m = (
+            self.env_per_heights.gather(
+                1, torch.clamp(self.cur_goal_idx, max=self.num_goals - 1).unsqueeze(1)
+            ).squeeze(1)
+            * v_scale
+        )
+        # For elevated goals on general climb terrains, require actually climbing to goal height and staying
+        # laterally on the platform before advancing cur_goal_idx (prevents wall-stall, low-step floor trigger & side-bypass).
+        height_ok = (cur_goal_heights_m <= 0.02) | (self.robot.data.root_pos_w[:, 2] >= cur_goal_heights_m + 0.22)
+        lateral_goal_tol = torch.clamp(self.platform_half_width - 0.08, min=0.14)
+        lateral_ok = (cur_goal_heights_m <= 0.02) | (
+            torch.abs(robot_root_pos_w[:, 1] - self.stair_center_y) <= lateral_goal_tol
+        )
+        passed_goal_legacy = robot_root_pos_w[:, 0] >= (self.cur_goals[:, 0] - 0.20)
+        passed_goal_general = (robot_root_pos_w[:, 0] >= (self.cur_goals[:, 0] - 0.10)) & height_ok & lateral_ok
+        passed_goal_x = torch.where(self.has_climb_meta, passed_goal_general, passed_goal_legacy)
         next_flag = (
             (self.reach_goal_timer > self.reach_goal_delay / self.simulation_time) | passed_goal_x
         ) & (self.cur_goal_idx < self.num_goals - 1)
@@ -191,10 +207,22 @@ class ParkourEvent(ParkourTerm):
         self.cur_goals = self._gather_cur_goals()
         self.next_goals = self._gather_cur_goals(future=1)
 
-        self.reached_goal_ids = (
-            (torch.norm(robot_root_pos_w - self.cur_goals[:, :2], dim=1) < self.next_goal_threshold)
-            | (robot_root_pos_w[:, 0] >= (self.cur_goals[:, 0] - 0.20))
+        cur_goal_heights_m = (
+            self.env_per_heights.gather(
+                1, torch.clamp(self.cur_goal_idx, max=self.num_goals - 1).unsqueeze(1)
+            ).squeeze(1)
+            * v_scale
         )
+        height_ok = (cur_goal_heights_m <= 0.02) | (self.robot.data.root_pos_w[:, 2] >= cur_goal_heights_m + 0.22)
+        lateral_ok = (cur_goal_heights_m <= 0.02) | (
+            torch.abs(robot_root_pos_w[:, 1] - self.stair_center_y) <= lateral_goal_tol
+        )
+        near_goal_2d = torch.norm(robot_root_pos_w - self.cur_goals[:, :2], dim=1) < self.next_goal_threshold
+        reached_legacy = near_goal_2d | (robot_root_pos_w[:, 0] >= (self.cur_goals[:, 0] - 0.20))
+        reached_general = (
+            (near_goal_2d | (robot_root_pos_w[:, 0] >= (self.cur_goals[:, 0] - 0.10))) & height_ok & lateral_ok
+        )
+        self.reached_goal_ids = torch.where(self.has_climb_meta, reached_general, reached_legacy)
         reached_goal_idx = self.reached_goal_ids.nonzero(as_tuple=False).squeeze(-1)
         if reached_goal_idx.numel() > 0:
             self.reach_goal_timer[reached_goal_idx] += 1
@@ -204,12 +232,12 @@ class ParkourEvent(ParkourTerm):
             & (self.robot.data.root_pos_w[:, 2] >= self.top_height + 0.12)
             & (self.cur_goal_idx >= max(1, self.num_goals - 2))
         )
-        lateral_tol = torch.clamp(self.platform_half_width - 0.10, min=0.14)
+        lateral_tol = torch.clamp(self.platform_half_width - 0.14, min=0.10)
         on_top_general = (
-            (robot_root_pos_w[:, 0] >= self.last_riser_x + 0.40)
-            & (robot_root_pos_w[:, 0] <= self.top_end_x - 0.20)
+            (robot_root_pos_w[:, 0] >= self.last_riser_x + 0.35)
+            & (robot_root_pos_w[:, 0] <= self.top_end_x - 0.22)
             & (torch.abs(robot_root_pos_w[:, 1] - self.stair_center_y) <= lateral_tol)
-            & (self.robot.data.root_pos_w[:, 2] >= self.top_height + 0.12)
+            & (self.robot.data.root_pos_w[:, 2] >= self.top_height + 0.20)
             & (self.cur_goal_idx >= max(1, self.num_goals - 2))
         )
         on_top = torch.where(self.has_climb_meta, on_top_general, on_top_legacy)

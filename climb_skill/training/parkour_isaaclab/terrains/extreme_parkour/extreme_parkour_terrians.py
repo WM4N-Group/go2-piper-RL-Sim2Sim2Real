@@ -578,8 +578,8 @@ def parkour_general_climb_terrain(
 
     num_mid_goals = max(1, num_goals - 3)
     if inter_steps == 0:
-        mid_start = first_riser_x_m - 0.12
-        mid_end = last_riser_x_m + min(0.32, 0.32 * top_len_actual_m)
+        mid_start = first_riser_x_m + 0.08
+        mid_end = last_riser_x_m + min(0.34, 0.34 * top_len_actual_m)
     else:
         mid_start = first_riser_x_m + 0.15
         mid_end = last_riser_x_m + 0.10

@@ -199,14 +199,25 @@ def reward_tracking_goal_vel(
     command_vel = env.command_manager.get_command('base_velocity')[:, 0]
     rew_climb = torch.minimum(proj_vel, command_vel) / (command_vel + 1e-5)
 
-    # Smooth deceleration ramp before the top stop target so the robot slows down gently without braking before the last riser.
+    # Smooth deceleration ramp before the top stop target so the robot slows down gently without braking before the last riser
+    # or farming deceleration reward by bypassing a narrow box along the flat floor.
     robot_x = asset.data.root_pos_w[:, 0] - parkour_event.env_origins[:, 0]
+    robot_y = asset.data.root_pos_w[:, 1] - parkour_event.env_origins[:, 1]
     has_meta = getattr(parkour_event, "has_climb_meta", None)
     if has_meta is not None:
         stop_x = parkour_event.stop_x
         dist_to_stop = stop_x - robot_x
         decel_legacy = (dist_to_stop < 0.70) & (~parkour_event.reached_top)
-        decel_general = (robot_x >= parkour_event.last_riser_x - 0.05) & (dist_to_stop < 0.65) & (~parkour_event.reached_top)
+        on_top_height_ok = asset.data.root_pos_w[:, 2] >= (parkour_event.top_height + 0.20)
+        lateral_decel_tol = torch.clamp(parkour_event.platform_half_width - 0.14, min=0.10)
+        laterally_on_platform = torch.abs(robot_y - parkour_event.stair_center_y) <= lateral_decel_tol
+        decel_general = (
+            (robot_x >= parkour_event.last_riser_x - 0.05)
+            & (dist_to_stop < 0.65)
+            & on_top_height_ok
+            & laterally_on_platform
+            & (~parkour_event.reached_top)
+        )
         in_decel_zone = torch.where(has_meta, decel_general, decel_legacy)
         ramp_den = torch.where(has_meta, torch.full_like(dist_to_stop, 0.65), torch.full_like(dist_to_stop, 0.70))
         ramp = torch.clamp(dist_to_stop / ramp_den, 0.0, 1.0)

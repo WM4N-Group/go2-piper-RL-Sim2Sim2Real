@@ -51,7 +51,7 @@ class UnitreeGo2GeneralClimbTeacherPPORunnerCfg(ParkourRslRlOnPolicyRunnerCfg):
         lam=0.95,
         max_grad_norm=1.0,
         dagger_update_freq=20,
-        priv_reg_coef_schedual=[0.0, 0.1, 1000.0, 2000.0],
+        priv_reg_coef_schedual=[0.05, 0.1, 0.0, 1000.0],
     )
 
 
