@@ -1,602 +1,118 @@
 {
   "h10cm_6steps_straight": {
     "simulator": "mujoco",
-    "deploy_dir": "/workspace/project/Isaaclab_Parkour/logs/rsl_rl/go2_piper_stairs/2026-12-01_03-57-52_student_depth_corridor/exported_deploy",
+    "backend": "jit",
     "num_steps": 6,
     "step_height_m": 0.1,
     "step_depth_m": 0.3,
+    "stair_width_m": 3.2,
     "top_height_m": 0.6,
     "start_dist_m": 1.2,
     "start_yaw_deg": 0.0,
     "cmd_vx": 0.45,
-    "depth_mode": "distance",
-    "use_delay": true,
     "fell": false,
     "topped": true,
     "topped_and_stopped": true,
-    "topped_time_s": 7.08,
+    "feet_on_top_count": 4,
+    "topped_time_s": 5.92,
     "final_pos_w": [
-      3.317,
-      0.313,
-      0.891
+      2.975,
+      0.297,
+      0.9
     ],
-    "dz_above_top_m": 0.291,
-    "dx_past_stair_end_m": 0.317,
-    "final_yaw_deg": -1.86,
-    "final_speed_mps": 0.007,
-    "max_z_m": 0.93,
-    "max_arm_err_rad": 0.0672,
-    "trace": [
-      {
-        "t": 0.02,
-        "x": -0.09,
-        "y": -0.0,
-        "z": 0.18,
-        "yaw_deg": -0.0,
-        "vx": -0.05
-      },
-      {
-        "t": 1.02,
-        "x": 0.31,
-        "y": 0.11,
-        "z": 0.31,
-        "yaw_deg": 1.5,
-        "vx": 0.42
-      },
-      {
-        "t": 2.02,
-        "x": 0.75,
-        "y": 0.12,
-        "z": 0.31,
-        "yaw_deg": -0.5,
-        "vx": 0.44
-      },
-      {
-        "t": 3.02,
-        "x": 1.29,
-        "y": 0.09,
-        "z": 0.36,
-        "yaw_deg": -6.1,
-        "vx": 0.75
-      },
-      {
-        "t": 4.02,
-        "x": 1.81,
-        "y": 0.09,
-        "z": 0.53,
-        "yaw_deg": 6.7,
-        "vx": 0.37
-      },
-      {
-        "t": 5.02,
-        "x": 2.17,
-        "y": 0.09,
-        "z": 0.66,
-        "yaw_deg": 3.7,
-        "vx": 0.26
-      },
-      {
-        "t": 6.02,
-        "x": 2.71,
-        "y": 0.25,
-        "z": 0.88,
-        "yaw_deg": 5.7,
-        "vx": 0.6
-      },
-      {
-        "t": 7.02,
-        "x": 3.14,
-        "y": 0.34,
-        "z": 0.91,
-        "yaw_deg": 2.5,
-        "vx": 0.24
-      },
-      {
-        "t": 8.02,
-        "x": 3.27,
-        "y": 0.33,
-        "z": 0.89,
-        "yaw_deg": -1.5,
-        "vx": 0.06
-      },
-      {
-        "t": 9.02,
-        "x": 3.29,
-        "y": 0.33,
-        "z": 0.89,
-        "yaw_deg": -2.6,
-        "vx": 0.02
-      },
-      {
-        "t": 10.02,
-        "x": 3.3,
-        "y": 0.32,
-        "z": 0.89,
-        "yaw_deg": -2.3,
-        "vx": 0.01
-      },
-      {
-        "t": 11.02,
-        "x": 3.32,
-        "y": 0.32,
-        "z": 0.89,
-        "yaw_deg": -1.7,
-        "vx": 0.0
-      },
-      {
-        "t": 12.02,
-        "x": 3.32,
-        "y": 0.31,
-        "z": 0.89,
-        "yaw_deg": -2.0,
-        "vx": 0.02
-      },
-      {
-        "t": 13.02,
-        "x": 3.32,
-        "y": 0.32,
-        "z": 0.89,
-        "yaw_deg": -1.8,
-        "vx": -0.01
-      },
-      {
-        "t": 14.0,
-        "x": 3.32,
-        "y": 0.31,
-        "z": 0.89,
-        "yaw_deg": -1.9,
-        "vx": -0.0
-      }
-    ]
+    "dz_above_top_m": 0.3,
+    "dx_past_riser_m": 0.275,
+    "dx_past_stair_end_m": -0.025,
+    "final_yaw_deg": -18.66,
+    "final_speed_mps": 0.0,
+    "max_z_m": 0.907,
+    "max_arm_err_rad": 0.0739
   },
   "h14cm_6steps_angled15": {
     "simulator": "mujoco",
-    "deploy_dir": "/workspace/project/Isaaclab_Parkour/logs/rsl_rl/go2_piper_stairs/2026-12-01_03-57-52_student_depth_corridor/exported_deploy",
+    "backend": "jit",
     "num_steps": 6,
     "step_height_m": 0.14,
     "step_depth_m": 0.3,
+    "stair_width_m": 3.2,
     "top_height_m": 0.84,
     "start_dist_m": 1.2,
     "start_yaw_deg": 15.0,
     "cmd_vx": 0.45,
-    "depth_mode": "distance",
-    "use_delay": true,
     "fell": false,
     "topped": true,
     "topped_and_stopped": true,
-    "topped_time_s": 7.04,
+    "feet_on_top_count": 4,
+    "topped_time_s": 5.48,
     "final_pos_w": [
-      3.313,
-      0.41,
-      1.132
+      3.168,
+      -0.25,
+      1.13
     ],
-    "dz_above_top_m": 0.292,
-    "dx_past_stair_end_m": 0.313,
-    "final_yaw_deg": -2.98,
-    "final_speed_mps": 0.001,
-    "max_z_m": 1.178,
-    "max_arm_err_rad": 0.0584,
-    "trace": [
-      {
-        "t": 0.02,
-        "x": -0.08,
-        "y": -0.02,
-        "z": 0.18,
-        "yaw_deg": 15.0,
-        "vx": -0.05
-      },
-      {
-        "t": 1.02,
-        "x": 0.37,
-        "y": 0.11,
-        "z": 0.31,
-        "yaw_deg": 0.6,
-        "vx": 0.49
-      },
-      {
-        "t": 2.02,
-        "x": 0.82,
-        "y": 0.13,
-        "z": 0.32,
-        "yaw_deg": 1.8,
-        "vx": 0.43
-      },
-      {
-        "t": 3.02,
-        "x": 1.43,
-        "y": 0.05,
-        "z": 0.47,
-        "yaw_deg": 8.7,
-        "vx": 0.61
-      },
-      {
-        "t": 4.02,
-        "x": 1.85,
-        "y": 0.09,
-        "z": 0.66,
-        "yaw_deg": 2.8,
-        "vx": 0.37
-      },
-      {
-        "t": 5.02,
-        "x": 2.36,
-        "y": 0.19,
-        "z": 0.91,
-        "yaw_deg": 8.7,
-        "vx": 0.03
-      },
-      {
-        "t": 6.02,
-        "x": 2.76,
-        "y": 0.32,
-        "z": 1.07,
-        "yaw_deg": 5.4,
-        "vx": 0.64
-      },
-      {
-        "t": 7.02,
-        "x": 3.15,
-        "y": 0.43,
-        "z": 1.14,
-        "yaw_deg": 4.4,
-        "vx": 0.23
-      },
-      {
-        "t": 8.02,
-        "x": 3.27,
-        "y": 0.43,
-        "z": 1.13,
-        "yaw_deg": -1.3,
-        "vx": 0.02
-      },
-      {
-        "t": 9.02,
-        "x": 3.28,
-        "y": 0.42,
-        "z": 1.13,
-        "yaw_deg": -1.9,
-        "vx": 0.05
-      },
-      {
-        "t": 10.02,
-        "x": 3.29,
-        "y": 0.42,
-        "z": 1.13,
-        "yaw_deg": -1.8,
-        "vx": 0.0
-      },
-      {
-        "t": 11.02,
-        "x": 3.29,
-        "y": 0.42,
-        "z": 1.13,
-        "yaw_deg": -1.4,
-        "vx": 0.03
-      },
-      {
-        "t": 12.02,
-        "x": 3.29,
-        "y": 0.41,
-        "z": 1.13,
-        "yaw_deg": -2.1,
-        "vx": 0.01
-      },
-      {
-        "t": 13.02,
-        "x": 3.31,
-        "y": 0.41,
-        "z": 1.13,
-        "yaw_deg": -2.8,
-        "vx": 0.01
-      },
-      {
-        "t": 14.0,
-        "x": 3.31,
-        "y": 0.41,
-        "z": 1.13,
-        "yaw_deg": -3.0,
-        "vx": 0.0
-      }
-    ]
+    "dz_above_top_m": 0.29,
+    "dx_past_riser_m": 0.468,
+    "dx_past_stair_end_m": 0.168,
+    "final_yaw_deg": -4.58,
+    "final_speed_mps": 0.0,
+    "max_z_m": 1.141,
+    "max_arm_err_rad": 0.0791
   },
   "h16cm_6steps_straight": {
     "simulator": "mujoco",
-    "deploy_dir": "/workspace/project/Isaaclab_Parkour/logs/rsl_rl/go2_piper_stairs/2026-12-01_03-57-52_student_depth_corridor/exported_deploy",
+    "backend": "jit",
     "num_steps": 6,
     "step_height_m": 0.16,
     "step_depth_m": 0.3,
+    "stair_width_m": 3.2,
     "top_height_m": 0.96,
     "start_dist_m": 1.2,
     "start_yaw_deg": 0.0,
     "cmd_vx": 0.45,
-    "depth_mode": "distance",
-    "use_delay": true,
     "fell": false,
     "topped": true,
     "topped_and_stopped": true,
-    "topped_time_s": 7.14,
+    "feet_on_top_count": 4,
+    "topped_time_s": 6.12,
     "final_pos_w": [
-      3.312,
-      0.608,
-      1.254
+      3.132,
+      0.226,
+      1.249
     ],
-    "dz_above_top_m": 0.294,
-    "dx_past_stair_end_m": 0.312,
-    "final_yaw_deg": 8.49,
-    "final_speed_mps": 0.003,
-    "max_z_m": 1.288,
-    "max_arm_err_rad": 0.052,
-    "trace": [
-      {
-        "t": 0.02,
-        "x": -0.09,
-        "y": -0.0,
-        "z": 0.18,
-        "yaw_deg": -0.0,
-        "vx": -0.05
-      },
-      {
-        "t": 1.02,
-        "x": 0.33,
-        "y": 0.11,
-        "z": 0.31,
-        "yaw_deg": -1.7,
-        "vx": 0.46
-      },
-      {
-        "t": 2.02,
-        "x": 0.77,
-        "y": 0.11,
-        "z": 0.31,
-        "yaw_deg": 0.8,
-        "vx": 0.4
-      },
-      {
-        "t": 3.02,
-        "x": 1.18,
-        "y": 0.09,
-        "z": 0.38,
-        "yaw_deg": 2.8,
-        "vx": 0.31
-      },
-      {
-        "t": 4.02,
-        "x": 1.67,
-        "y": 0.09,
-        "z": 0.64,
-        "yaw_deg": 8.7,
-        "vx": 0.59
-      },
-      {
-        "t": 5.02,
-        "x": 2.11,
-        "y": 0.17,
-        "z": 0.87,
-        "yaw_deg": 4.8,
-        "vx": 0.4
-      },
-      {
-        "t": 6.02,
-        "x": 2.66,
-        "y": 0.32,
-        "z": 1.13,
-        "yaw_deg": 24.3,
-        "vx": 0.62
-      },
-      {
-        "t": 7.02,
-        "x": 3.12,
-        "y": 0.6,
-        "z": 1.26,
-        "yaw_deg": 17.1,
-        "vx": 0.33
-      },
-      {
-        "t": 8.02,
-        "x": 3.26,
-        "y": 0.62,
-        "z": 1.26,
-        "yaw_deg": 9.3,
-        "vx": 0.07
-      },
-      {
-        "t": 9.02,
-        "x": 3.31,
-        "y": 0.61,
-        "z": 1.25,
-        "yaw_deg": 8.5,
-        "vx": 0.01
-      },
-      {
-        "t": 10.02,
-        "x": 3.31,
-        "y": 0.61,
-        "z": 1.25,
-        "yaw_deg": 8.4,
-        "vx": 0.0
-      },
-      {
-        "t": 11.02,
-        "x": 3.31,
-        "y": 0.61,
-        "z": 1.25,
-        "yaw_deg": 8.5,
-        "vx": -0.0
-      },
-      {
-        "t": 12.02,
-        "x": 3.31,
-        "y": 0.61,
-        "z": 1.25,
-        "yaw_deg": 8.5,
-        "vx": -0.01
-      },
-      {
-        "t": 13.02,
-        "x": 3.31,
-        "y": 0.61,
-        "z": 1.25,
-        "yaw_deg": 8.5,
-        "vx": -0.0
-      },
-      {
-        "t": 14.0,
-        "x": 3.31,
-        "y": 0.61,
-        "z": 1.25,
-        "yaw_deg": 8.5,
-        "vx": 0.01
-      }
-    ]
+    "dz_above_top_m": 0.289,
+    "dx_past_riser_m": 0.432,
+    "dx_past_stair_end_m": 0.132,
+    "final_yaw_deg": 13.51,
+    "final_speed_mps": 0.0,
+    "max_z_m": 1.274,
+    "max_arm_err_rad": 0.1156
   },
   "h18cm_6steps_straight": {
     "simulator": "mujoco",
-    "deploy_dir": "/workspace/project/Isaaclab_Parkour/logs/rsl_rl/go2_piper_stairs/2026-12-01_03-57-52_student_depth_corridor/exported_deploy",
+    "backend": "jit",
     "num_steps": 6,
     "step_height_m": 0.18,
     "step_depth_m": 0.3,
+    "stair_width_m": 3.2,
     "top_height_m": 1.08,
     "start_dist_m": 1.2,
     "start_yaw_deg": 0.0,
     "cmd_vx": 0.45,
-    "depth_mode": "distance",
-    "use_delay": true,
     "fell": false,
     "topped": true,
     "topped_and_stopped": true,
-    "topped_time_s": 7.8,
+    "feet_on_top_count": 4,
+    "topped_time_s": 5.68,
     "final_pos_w": [
-      3.295,
-      0.381,
-      1.373
+      3.057,
+      -0.299,
+      1.37
     ],
-    "dz_above_top_m": 0.293,
-    "dx_past_stair_end_m": 0.295,
-    "final_yaw_deg": 3.46,
-    "final_speed_mps": 0.005,
-    "max_z_m": 1.412,
-    "max_arm_err_rad": 0.1334,
-    "trace": [
-      {
-        "t": 0.02,
-        "x": -0.09,
-        "y": -0.0,
-        "z": 0.18,
-        "yaw_deg": -0.0,
-        "vx": -0.05
-      },
-      {
-        "t": 1.02,
-        "x": 0.33,
-        "y": 0.1,
-        "z": 0.31,
-        "yaw_deg": -2.7,
-        "vx": 0.47
-      },
-      {
-        "t": 2.02,
-        "x": 0.77,
-        "y": 0.1,
-        "z": 0.31,
-        "yaw_deg": 0.4,
-        "vx": 0.38
-      },
-      {
-        "t": 3.02,
-        "x": 1.16,
-        "y": 0.12,
-        "z": 0.37,
-        "yaw_deg": -0.7,
-        "vx": -0.02
-      },
-      {
-        "t": 4.02,
-        "x": 1.44,
-        "y": 0.07,
-        "z": 0.56,
-        "yaw_deg": 9.7,
-        "vx": 0.66
-      },
-      {
-        "t": 5.02,
-        "x": 2.01,
-        "y": 0.06,
-        "z": 0.87,
-        "yaw_deg": 5.6,
-        "vx": 0.59
-      },
-      {
-        "t": 6.02,
-        "x": 2.4,
-        "y": 0.14,
-        "z": 1.16,
-        "yaw_deg": 5.0,
-        "vx": 0.65
-      },
-      {
-        "t": 7.02,
-        "x": 2.93,
-        "y": 0.28,
-        "z": 1.4,
-        "yaw_deg": 10.7,
-        "vx": 0.39
-      },
-      {
-        "t": 8.02,
-        "x": 3.19,
-        "y": 0.42,
-        "z": 1.37,
-        "yaw_deg": 6.8,
-        "vx": 0.18
-      },
-      {
-        "t": 9.02,
-        "x": 3.26,
-        "y": 0.4,
-        "z": 1.37,
-        "yaw_deg": 3.5,
-        "vx": 0.02
-      },
-      {
-        "t": 10.02,
-        "x": 3.29,
-        "y": 0.39,
-        "z": 1.37,
-        "yaw_deg": 2.6,
-        "vx": -0.0
-      },
-      {
-        "t": 11.02,
-        "x": 3.29,
-        "y": 0.39,
-        "z": 1.37,
-        "yaw_deg": 2.3,
-        "vx": 0.02
-      },
-      {
-        "t": 12.02,
-        "x": 3.29,
-        "y": 0.39,
-        "z": 1.37,
-        "yaw_deg": 2.8,
-        "vx": 0.01
-      },
-      {
-        "t": 13.02,
-        "x": 3.29,
-        "y": 0.38,
-        "z": 1.37,
-        "yaw_deg": 3.4,
-        "vx": -0.0
-      },
-      {
-        "t": 14.0,
-        "x": 3.29,
-        "y": 0.38,
-        "z": 1.37,
-        "yaw_deg": 3.5,
-        "vx": 0.01
-      }
-    ]
+    "dz_above_top_m": 0.29,
+    "dx_past_riser_m": 0.357,
+    "dx_past_stair_end_m": 0.057,
+    "final_yaw_deg": -2.15,
+    "final_speed_mps": 0.0,
+    "max_z_m": 1.37,
+    "max_arm_err_rad": 0.0781
   }
 }

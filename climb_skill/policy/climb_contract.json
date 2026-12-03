@@ -1,9 +1,9 @@
 {
-  "schema": "go2-standard-piper-visual-stairs-climb-v1",
+  "schema": "go2-standard-piper-visual-general-climb-v2",
   "robot": "Go2+standard-PiPER",
   "vision": true,
-  "source_checkpoint": "Isaaclab_Parkour/logs/rsl_rl/go2_piper_stairs/2026-12-01_03-57-52_student_depth_corridor/model_9099.pt",
-  "teacher_checkpoint": "Isaaclab_Parkour/logs/rsl_rl/go2_piper_stairs/2026-11-29_15-55-58_straight_stop/model_6998.pt",
+  "source_checkpoint": "climb_skill/training/checkpoints/general_climb_student_model_7498.pt",
+  "teacher_checkpoint": "climb_skill/training/checkpoints/general_climb_teacher_model_4999.pt",
   "deploy_files": {
     "policy_jit": "policy.pt",
     "policy_onnx": "policy.onnx",
@@ -23,12 +23,15 @@
     },
     "note": "Zero-PyTorch pure ONNX deployment uses policy.onnx + depth_latest.onnx with explicit GRU hidden state (h_in -> h_out) and pure-NumPy antialiased bicubic depth preprocessing."
   },
-  "training_stairs_range": {
-    "step_height_m": [0.06, 0.20],
-    "num_steps": [5, 8],
-    "step_depth_m": [0.24, 0.36],
-    "stair_width_m": [2.4, 5.0],
-    "max_total_elevation_m": 1.60
+  "training_terrain_range": {
+    "single_ledge_step_height_m": [0.10, 0.35],
+    "single_ledge_width_m": [0.50, 4.0],
+    "multi_platform_step_height_m": [0.10, 0.35],
+    "multi_platform_stages": [2, 3],
+    "stairs_step_height_m": [0.06, 0.20],
+    "stairs_num_steps": [3, 8],
+    "stairs_step_depth_m": [0.24, 0.36],
+    "stairs_width_m": [0.50, 4.0]
   },
   "control": {
     "dt": 0.005,
@@ -69,11 +72,11 @@
     "lag_frames": 1
   },
   "validation": {
-    "jit_vs_onnx_policy_max_abs_err": 2.86e-6,
-    "jit_vs_onnx_depth_20step_max_abs_err": 2.98e-7,
-    "jit_vs_onnx_depth_20step_hidden_max_abs_err": 5.07e-7,
-    "jit_vs_onnx_skill_25step_max_leg_err_rad": 5.96e-7,
-    "mujoco_sim2sim_suite": "4/4 passed (10cm, 14cm@15deg, 16cm, 18cm x 6 steps; all topped & stopped dead still at +0.29m, yaw -3.0..+8.5deg)",
-    "mujoco_sim2sim_suite_onnx": "4/4 passed pure ONNX / zero PyTorch (10cm, 14cm@15deg, 16cm, 18cm x 6 steps; all topped & stopped at +0.29m, v<=0.01m/s)"
+    "jit_vs_onnx_policy_max_abs_err": 5.72e-6,
+    "jit_vs_onnx_depth_20step_max_abs_err": 1.68e-6,
+    "jit_vs_onnx_depth_20step_hidden_max_abs_err": 7.75e-6,
+    "mujoco_sim2sim_suite": "4/4 passed JIT (10cm, 14cm@15deg, 16cm, 18cm x 6 steps; all 4 feet on top & stopped dead still at +0.29..+0.30m, v=0.00m/s)",
+    "mujoco_sim2sim_suite_onnx": "4/4 passed pure ONNX / zero PyTorch (10cm, 14cm@15deg, 16cm, 18cm x 6 steps; all 4 feet on top & stopped dead still at +0.29..+0.30m, v=0.00m/s)",
+    "mujoco_general_climb_suite_onnx": "13/13 passed pure ONNX / zero PyTorch (4 stairs 10-18cm x 6, 6 single ledges 20-35cm wide & 60cm narrow, 3 two-stage multi-platforms 25-35cm x 2 up to 70cm total; 0 falls, all 4 feet on top & v=0.00m/s)"
   }
 }

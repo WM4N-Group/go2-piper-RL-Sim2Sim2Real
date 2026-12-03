@@ -13,9 +13,9 @@
   - 旧版任务（保持兼容）：`Isaac-Stairs-{Teacher,Student}-Go2-Piper-{v0,Eval-v0,Play-v0}`
   - **新版通用爬升任务**：`Isaac-GeneralClimb-{Teacher,Student}-Go2-Piper-{v0,Eval-v0,Play-v0}`
 - `scripts/rsl_rl/`：训练（`train.py`）、可视化与导出（`play.py` / `exporter.py`）脚本
-- `checkpoints/`（Git LFS 托管）：
-  - `stairs_teacher_model_6998.pt`（`9.9 MB`）：已验收的楼梯老师最终权重，用于新任务热启动
-  - `stairs_student_model_9099.pt`（`45 MB`）：已验收的纯视觉学生最终权重，用于阶段 2 深度视觉编码器热启动
+- `checkpoints/`（Git LFS 托管，旧版纯楼梯断点保留在 Git 历史 `b61dcdb` 中）：
+  - `general_climb_teacher_model_4999.pt`（`9.9 MB`）：通用多形态爬升（10~35 cm）Teacher 最终权重（5000 iter，可直接用于后续精修热启动）
+  - `general_climb_student_model_7498.pt`（`45 MB`）：通用多形态爬升纯视觉 Student 最终权重（2500 iter，`align_estimator=True` + 余弦退火，`policy/` 部署权重即由此导出）
 - `docs/general_climb_terrains_preview.png`：三类通用爬升地形的难度/宽窄/长度预览图
 
 ---
@@ -56,7 +56,7 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 /workspace/isaaclab/_isaac_sim/python.sh scripts/rsl_rl/train.py \
   --task Isaac-GeneralClimb-Teacher-Go2-Piper-v0 \
   --headless --device cuda:0 --num_envs 2048 --max_iterations 5000 \
-  --warm_start checkpoints/stairs_teacher_model_6998.pt \
+  --warm_start checkpoints/general_climb_teacher_model_4999.pt \
   --run_name general_climb_v1 \
   --kit_args="--/app/extensions/fswatcher/enabled=false --/rtx/mdltranslator/enableFileWatch=false" \
   2>&1 | tee general_climb_teacher.log
@@ -76,7 +76,7 @@ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
   --task Isaac-GeneralClimb-Student-Go2-Piper-v0 \
   --headless --device cuda:0 --num_envs 128 --max_iterations 2500 \
   --checkpoint <NEW_TEACHER_CKPT> \
-  --init_depth_checkpoint checkpoints/stairs_student_model_9099.pt \
+  --init_depth_checkpoint checkpoints/general_climb_student_model_7498.pt \
   --run_name general_climb_student_v1 \
   --kit_args="--/app/extensions/fswatcher/enabled=false --/rtx/mdltranslator/enableFileWatch=false" \
   2>&1 | tee general_climb_student.log

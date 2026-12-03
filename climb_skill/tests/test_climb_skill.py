@@ -162,20 +162,54 @@ class ClimbSkillTests(unittest.TestCase):
         proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)
         self.assertEqual(proc.returncode, 0, f"Zero-PyTorch check failed:\nSTDOUT:{proc.stdout}\nSTDERR:{proc.stderr}")
 
-    def test_mujoco_sim2sim_angled_14cm_and_steep_18cm(self):
+    def test_mujoco_sim2sim_general_climb_stairs_ledge_and_multiplatform(self):
         os.environ.setdefault("MUJOCO_GL", "egl")
         res14 = run_episode(num_steps=6, step_height=0.14, start_yaw_deg=15.0, seconds=13.0, backend="onnx")
         self.assertEqual(res14["backend"], "onnx")
-        self.assertFalse(res14["fell"], f"14cm angled fell: {res14}")
-        self.assertTrue(res14["topped_and_stopped"], f"14cm angled failed: {res14}")
+        self.assertFalse(res14["fell"], f"14cm angled stairs fell: {res14}")
+        self.assertTrue(res14["topped_and_stopped"], f"14cm angled stairs failed: {res14}")
+        self.assertEqual(res14["feet_on_top_count"], 4)
         self.assertLess(abs(res14["final_yaw_deg"]), 15.0)
         self.assertLess(res14["max_arm_err_rad"], 0.15)
 
         res18 = run_episode(num_steps=6, step_height=0.18, start_yaw_deg=0.0, seconds=13.0, backend="onnx")
         self.assertEqual(res18["backend"], "onnx")
-        self.assertFalse(res18["fell"], f"18cm steep fell: {res18}")
-        self.assertTrue(res18["topped_and_stopped"], f"18cm steep failed: {res18}")
+        self.assertFalse(res18["fell"], f"18cm steep stairs fell: {res18}")
+        self.assertTrue(res18["topped_and_stopped"], f"18cm steep stairs failed: {res18}")
+        self.assertEqual(res18["feet_on_top_count"], 4)
         self.assertLess(abs(res18["final_yaw_deg"]), 15.0)
+
+        res_ledge = run_episode(
+            num_steps=1,
+            step_height=0.35,
+            step_depth=0.30,
+            stair_width=0.60,
+            top_platform_len=2.6,
+            wider_top_extra=0.0,
+            seconds=10.0,
+            backend="onnx",
+        )
+        self.assertEqual(res_ledge["backend"], "onnx")
+        self.assertFalse(res_ledge["fell"], f"35cm x 60cm narrow ledge fell: {res_ledge}")
+        self.assertTrue(res_ledge["topped_and_stopped"], f"35cm x 60cm narrow ledge failed: {res_ledge}")
+        self.assertEqual(res_ledge["feet_on_top_count"], 4)
+        self.assertLess(res_ledge["max_arm_err_rad"], 0.15)
+
+        res_multi = run_episode(
+            num_steps=2,
+            step_height=0.35,
+            step_depth=1.40,
+            stair_width=1.6,
+            top_platform_len=2.8,
+            wider_top_extra=0.0,
+            seconds=14.0,
+            backend="onnx",
+        )
+        self.assertEqual(res_multi["backend"], "onnx")
+        self.assertFalse(res_multi["fell"], f"35cm x 2 multi-platform fell: {res_multi}")
+        self.assertTrue(res_multi["topped_and_stopped"], f"35cm x 2 multi-platform failed: {res_multi}")
+        self.assertEqual(res_multi["feet_on_top_count"], 4)
+        self.assertLess(res_multi["max_arm_err_rad"], 0.15)
 
 
 if __name__ == "__main__":

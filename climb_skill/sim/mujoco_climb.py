@@ -81,6 +81,8 @@ def run_episode(
     step_height: float = 0.15,
     step_depth: float = 0.30,
     stair_width: float = 3.2,
+    top_platform_len: float = 4.5,
+    wider_top_extra: float = 1.0,
     start_dist: float = 1.2,
     start_y: float = 0.0,
     start_yaw_deg: float = 0.0,
@@ -115,6 +117,8 @@ def run_episode(
             step_height=step_height,
             step_depth=step_depth,
             stair_width=stair_width,
+            top_platform_len=top_platform_len,
+            wider_top_extra=wider_top_extra,
         )
         model = mujoco.MjModel.from_xml_path(str(tmp_xml))
         data = mujoco.MjData(model)
@@ -226,7 +230,7 @@ def run_episode(
                 mujoco.mj_step(model, data)
 
             sim_t = (step + 1) * CONTROL_DT
-            if (pos_w[0] >= meta["stair_end_x"] + 0.15) and (pos_w[2] >= meta["top_height"] + 0.20):
+            if (pos_w[0] >= meta["last_riser_x"] + 0.15) and (pos_w[2] >= meta["top_height"] + 0.20):
                 if topped_time is None:
                     topped_time = round(sim_t, 2)
 
@@ -245,9 +249,28 @@ def run_episode(
 
         pos_w, _, _, yaw, lin_vel_b, _ = get_base_state(model, data, base_id)
         dz = float(pos_w[2] - meta["top_height"])
+        dx_past_riser = float(pos_w[0] - meta["last_riser_x"])
         dx_past = float(pos_w[0] - meta["stair_end_x"])
-        topped = (not fell) and (dz >= 0.20) and (dx_past >= 0.15)
-        stopped = float(np.linalg.norm(lin_vel_b[:2])) < 0.15
+        half_top_w = stair_width * 0.5 + wider_top_extra
+        feet_on_top_count = 0
+        for gid in foot_geom_ids:
+            fp = data.geom_xpos[gid]
+            if (
+                fp[0] >= meta["last_riser_x"] - 0.02
+                and fp[0] <= meta["top_end_x"] + 0.02
+                and abs(fp[1]) <= half_top_w + 0.02
+                and fp[2] >= meta["top_height"] - 0.03
+            ):
+                feet_on_top_count += 1
+        topped = bool(
+            (not fell)
+            and (dz >= 0.20)
+            and (dx_past_riser >= 0.15)
+            and (pos_w[0] <= meta["top_end_x"] - 0.05)
+            and (abs(pos_w[1]) <= half_top_w)
+            and (feet_on_top_count == 4)
+        )
+        stopped = bool(float(np.linalg.norm(lin_vel_b[:2])) < 0.15)
     finally:
         if depth_renderer is not None:
             depth_renderer.close()
@@ -267,24 +290,27 @@ def run_episode(
     return dict(
         simulator="mujoco",
         backend=skill.backend_name,
-        num_steps=num_steps,
-        step_height_m=step_height,
-        step_depth_m=step_depth,
-        top_height_m=round(meta["top_height"], 3),
-        start_dist_m=start_dist,
-        start_yaw_deg=start_yaw_deg,
-        cmd_vx=cmd_vx,
-        fell=fell,
-        topped=topped,
+        num_steps=int(num_steps),
+        step_height_m=float(step_height),
+        step_depth_m=float(step_depth),
+        stair_width_m=float(stair_width),
+        top_height_m=round(float(meta["top_height"]), 3),
+        start_dist_m=float(start_dist),
+        start_yaw_deg=float(start_yaw_deg),
+        cmd_vx=float(cmd_vx),
+        fell=bool(fell),
+        topped=bool(topped),
         topped_and_stopped=bool(topped and stopped),
+        feet_on_top_count=int(feet_on_top_count),
         topped_time_s=topped_time,
         final_pos_w=[round(float(v), 3) for v in pos_w],
         dz_above_top_m=round(dz, 3),
+        dx_past_riser_m=round(dx_past_riser, 3),
         dx_past_stair_end_m=round(dx_past, 3),
-        final_yaw_deg=round(math.degrees(yaw), 2),
+        final_yaw_deg=round(float(math.degrees(yaw)), 2),
         final_speed_mps=round(float(np.linalg.norm(lin_vel_b[:2])), 3),
-        max_z_m=round(max_z, 3),
-        max_arm_err_rad=round(max_arm_err, 4),
+        max_z_m=round(float(max_z), 3),
+        max_arm_err_rad=round(float(max_arm_err), 4),
     )
 
 
@@ -296,6 +322,8 @@ def main() -> int:
     p.add_argument("--step-height", type=float, default=0.15)
     p.add_argument("--step-depth", type=float, default=0.30)
     p.add_argument("--stair-width", type=float, default=3.2)
+    p.add_argument("--top-len", type=float, default=4.5)
+    p.add_argument("--wider-top-extra", type=float, default=1.0)
     p.add_argument("--start-dist", type=float, default=1.2)
     p.add_argument("--start-y", type=float, default=0.0)
     p.add_argument("--start-yaw-deg", type=float, default=0.0)
@@ -310,21 +338,44 @@ def main() -> int:
     p.add_argument("--realtime", action="store_true")
     p.add_argument("--video", type=Path, default=None)
     p.add_argument("--suite", action="store_true", help="Run 4-stair validation suite (10cm/14cm@15deg/16cm/18cm)")
+    p.add_argument(
+        "--general-suite",
+        action="store_true",
+        help="Run 13-scenario GeneralClimb validation suite (stairs + 20-35cm wide/narrow ledges + 2-stage platforms)",
+    )
     p.add_argument("--report", type=Path, default=None)
     args = p.parse_args()
 
-    if not args.headless and not args.viewer and not args.suite and args.video is None:
+    if not args.headless and not args.viewer and not args.suite and not args.general_suite and args.video is None:
         args.viewer = True
 
-    if args.suite:
-        cases = [
-            ("h10cm_6steps_straight", 6, 0.10, 0.30, 1.2, 0.0),
-            ("h14cm_6steps_angled15", 6, 0.14, 0.30, 1.2, 15.0),
-            ("h16cm_6steps_straight", 6, 0.16, 0.30, 1.2, 0.0),
-            ("h18cm_6steps_straight", 6, 0.18, 0.30, 1.2, 0.0),
-        ]
+    if args.suite or args.general_suite:
+        if args.general_suite:
+            cases = [
+                # (name, num_steps, step_height, step_depth, stair_width, top_len, wider_top_extra, dist, yaw_deg, seconds)
+                ("stairs_10cm_x6", 6, 0.10, 0.30, 3.2, 4.5, 1.0, 1.2, 0.0, 14.0),
+                ("stairs_14cm_x6_yaw15", 6, 0.14, 0.30, 3.2, 4.5, 1.0, 1.2, 15.0, 14.0),
+                ("stairs_16cm_x6", 6, 0.16, 0.30, 3.2, 4.5, 1.0, 1.2, 0.0, 14.0),
+                ("stairs_18cm_x6", 6, 0.18, 0.30, 3.2, 4.5, 1.0, 1.2, 0.0, 14.0),
+                ("ledge_20cm_wide", 1, 0.20, 0.30, 2.4, 3.0, 0.0, 1.2, 0.0, 10.0),
+                ("ledge_25cm_wide", 1, 0.25, 0.30, 2.4, 3.0, 0.0, 1.2, 0.0, 10.0),
+                ("ledge_25cm_narrow60", 1, 0.25, 0.30, 0.60, 2.6, 0.0, 1.2, 0.0, 10.0),
+                ("ledge_30cm_wide", 1, 0.30, 0.30, 2.4, 3.0, 0.0, 1.2, 0.0, 10.0),
+                ("ledge_35cm_wide", 1, 0.35, 0.30, 2.4, 3.0, 0.0, 1.2, 0.0, 10.0),
+                ("ledge_35cm_narrow60", 1, 0.35, 0.30, 0.60, 2.6, 0.0, 1.2, 0.0, 10.0),
+                ("multi_25cm_x2", 2, 0.25, 1.40, 1.6, 2.8, 0.0, 1.2, 0.0, 14.0),
+                ("multi_30cm_x2", 2, 0.30, 1.40, 1.6, 2.8, 0.0, 1.2, 0.0, 14.0),
+                ("multi_35cm_x2", 2, 0.35, 1.40, 1.6, 2.8, 0.0, 1.2, 0.0, 14.0),
+            ]
+        else:
+            cases = [
+                ("h10cm_6steps_straight", 6, 0.10, 0.30, 3.2, 4.5, 1.0, 1.2, 0.0, args.seconds),
+                ("h14cm_6steps_angled15", 6, 0.14, 0.30, 3.2, 4.5, 1.0, 1.2, 15.0, args.seconds),
+                ("h16cm_6steps_straight", 6, 0.16, 0.30, 3.2, 4.5, 1.0, 1.2, 0.0, args.seconds),
+                ("h18cm_6steps_straight", 6, 0.18, 0.30, 3.2, 4.5, 1.0, 1.2, 0.0, args.seconds),
+            ]
         results = {}
-        for name, n_st, sh, sd, dist, yaw_deg in cases:
+        for name, n_st, sh, sd, sw, tlen, wext, dist, yaw_deg, secs in cases:
             vid = (ROOT / "reports" / f"mujoco_climb_{name}.mp4") if args.video is not None else None
             res = run_episode(
                 policy_dir=args.policy,
@@ -332,10 +383,13 @@ def main() -> int:
                 num_steps=n_st,
                 step_height=sh,
                 step_depth=sd,
+                stair_width=sw,
+                top_platform_len=tlen,
+                wider_top_extra=wext,
                 start_dist=dist,
                 start_yaw_deg=yaw_deg,
                 cmd_vx=args.cmd_vx,
-                seconds=args.seconds,
+                seconds=secs,
                 use_delay=not args.no_delay,
                 depth_mode=args.depth_mode,
                 video_path=vid,
@@ -346,6 +400,7 @@ def main() -> int:
             results[name] = res
             print(
                 f"[{name}] topped={res['topped']} stopped={res['topped_and_stopped']} fell={res['fell']} "
+                f"feet={res['feet_on_top_count']}/4 dx={res['dx_past_riser_m']:+.2f}m "
                 f"z={res['final_pos_w'][2]:.2f}m (top={res['top_height_m']:.2f}m, dz={res['dz_above_top_m']:+.2f}m) "
                 f"yaw={res['final_yaw_deg']:+.1f}deg v={res['final_speed_mps']:.2f}m/s",
                 flush=True,
@@ -362,6 +417,8 @@ def main() -> int:
         step_height=args.step_height,
         step_depth=args.step_depth,
         stair_width=args.stair_width,
+        top_platform_len=args.top_len,
+        wider_top_extra=args.wider_top_extra,
         start_dist=args.start_dist,
         start_y=args.start_y,
         start_yaw_deg=args.start_yaw_deg,

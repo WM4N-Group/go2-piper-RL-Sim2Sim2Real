@@ -137,7 +137,7 @@ def main() -> int:
     parser.add_argument(
         "--checkpoint",
         type=Path,
-        default=CLIMB_SKILL_ROOT / "training/checkpoints/stairs_student_model_9099.pt",
+        default=CLIMB_SKILL_ROOT / "training/checkpoints/general_climb_student_model_7498.pt",
     )
     parser.add_argument(
         "--output",

@@ -14,13 +14,17 @@ def build_mujoco_stairs_xml(
     step_depth: float = 0.30,
     stair_width: float = 3.2,
     top_platform_len: float = 4.5,
+    wider_top_extra: float = 1.0,
     friction: float = 1.0,
 ) -> dict:
-    """Write a MuJoCo scene XML with flat approach, ascending stairs, and flat top platform."""
+    """Write a MuJoCo scene XML with flat approach, ascending stairs/ledges/platforms, and flat top platform."""
     half_w = stair_width * 0.5
     geoms = []
     cur_x = stair_start_x
-    for k in range(num_steps):
+    # For finite-width ledges/multi-platforms (wider_top_extra == 0), start top_platform
+    # directly at the last riser so there is no artificial coplanar box seam on top.
+    n_step_boxes = max(0, num_steps - 1) if wider_top_extra == 0.0 else num_steps
+    for k in range(n_step_boxes):
         h = (k + 1) * step_height
         cx = cur_x + 0.5 * step_depth
         shade = 0.78 if (k % 2 == 0) else 0.70
@@ -33,13 +37,15 @@ def build_mujoco_stairs_xml(
         )
         cur_x += step_depth
 
+    last_riser_x = stair_start_x + max(0, num_steps - 1) * step_depth
     stair_end_x = cur_x
     top_height = num_steps * step_height
     top_cx = stair_end_x + 0.5 * top_platform_len
+    top_end_x = stair_end_x + top_platform_len
     geoms.append(
         f'    <geom name="top_platform" type="box" '
         f'pos="{top_cx:.4f} 0.0 {0.5 * top_height:.4f}" '
-        f'size="{0.5 * top_platform_len:.4f} {half_w + 1.0:.4f} {0.5 * top_height:.4f}" '
+        f'size="{0.5 * top_platform_len:.4f} {half_w + wider_top_extra:.4f} {0.5 * top_height:.4f}" '
         f'rgba="0.82 0.83 0.85 1" friction="{friction:.2f} 0.005 0.0001" group="0" />'
     )
 
@@ -73,11 +79,14 @@ def build_mujoco_stairs_xml(
     return dict(
         scene_xml=str(out_xml),
         stair_start_x=stair_start_x,
+        last_riser_x=last_riser_x,
         stair_end_x=stair_end_x,
+        top_end_x=top_end_x,
         num_steps=num_steps,
         step_height=step_height,
         step_depth=step_depth,
         stair_width=stair_width,
+        wider_top_extra=wider_top_extra,
         top_height=top_height,
     )
 
