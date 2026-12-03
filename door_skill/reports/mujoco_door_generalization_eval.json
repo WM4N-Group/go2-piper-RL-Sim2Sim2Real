@@ -1,0 +1,510 @@
+{
+  "episodes": 12,
+  "success_count": 12,
+  "results": [
+    {
+      "seed": 100,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.34,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 4.02,
+        "insert": 6.06,
+        "grasp": 7.62,
+        "press": 8.32,
+        "push": 9.96,
+        "release": 13.78,
+        "retract": 14.5,
+        "traverse": 16.7,
+        "success": 19.32
+      },
+      "door_params": {
+        "door_x": 1.109,
+        "door_y": -0.063,
+        "door_yaw_deg": -18.3,
+        "door_width": 1.009,
+        "handle_height": 0.922,
+        "door_mass": 14.76,
+        "door_damping": 1.09,
+        "door_frictionloss": 0.4,
+        "handle_stiffness": 1.9
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.5,
+      "max_door_angle_deg": 94.6,
+      "final_door_angle_deg": 94.1,
+      "final_base_pos": [
+        1.76,
+        -0.28,
+        0.298
+      ],
+      "max_finger_force_n": 12.14,
+      "video": null
+    },
+    {
+      "seed": 101,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.78,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 4.3,
+        "insert": 5.58,
+        "grasp": 7.14,
+        "press": 7.84,
+        "push": 10.9,
+        "release": 14.18,
+        "retract": 14.9,
+        "traverse": 17.14,
+        "success": 19.76
+      },
+      "door_params": {
+        "door_x": 1.026,
+        "door_y": 0.085,
+        "door_yaw_deg": 3.7,
+        "door_width": 1.036,
+        "handle_height": 0.813,
+        "door_mass": 8.65,
+        "door_damping": 1.66,
+        "door_frictionloss": 0.44,
+        "handle_stiffness": 2.36
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.6,
+      "max_door_angle_deg": 85.2,
+      "final_door_angle_deg": 85.2,
+      "final_base_pos": [
+        1.704,
+        0.122,
+        0.297
+      ],
+      "max_finger_force_n": 16.64,
+      "video": null
+    },
+    {
+      "seed": 102,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.48,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.78,
+        "insert": 5.02,
+        "grasp": 6.58,
+        "press": 7.28,
+        "push": 9.3,
+        "release": 12.18,
+        "retract": 12.9,
+        "traverse": 15.14,
+        "success": 18.46
+      },
+      "door_params": {
+        "door_x": 1.105,
+        "door_y": 0.097,
+        "door_yaw_deg": -8.1,
+        "door_width": 0.84,
+        "handle_height": 0.853,
+        "door_mass": 12.16,
+        "door_damping": 0.86,
+        "door_frictionloss": 0.45,
+        "handle_stiffness": 2.39
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.3,
+      "max_door_angle_deg": 94.6,
+      "final_door_angle_deg": 94.5,
+      "final_base_pos": [
+        1.784,
+        -0.033,
+        0.295
+      ],
+      "max_finger_force_n": 18.0,
+      "video": null
+    },
+    {
+      "seed": 103,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.0,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.94,
+        "insert": 5.0,
+        "grasp": 6.56,
+        "press": 7.26,
+        "push": 8.94,
+        "release": 11.86,
+        "retract": 12.58,
+        "traverse": 14.82,
+        "success": 17.98
+      },
+      "door_params": {
+        "door_x": 0.979,
+        "door_y": -0.095,
+        "door_yaw_deg": 14.4,
+        "door_width": 0.878,
+        "handle_height": 0.872,
+        "door_mass": 13.72,
+        "door_damping": 0.23,
+        "door_frictionloss": 0.16,
+        "handle_stiffness": 1.92
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.4,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 92.6,
+      "final_base_pos": [
+        1.639,
+        0.075,
+        0.296
+      ],
+      "max_finger_force_n": 14.93,
+      "video": null
+    },
+    {
+      "seed": 104,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.66,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 3.36,
+        "insert": 5.26,
+        "grasp": 6.82,
+        "press": 7.52,
+        "push": 9.4,
+        "release": 12.48,
+        "retract": 13.2,
+        "traverse": 16.06,
+        "success": 18.64
+      },
+      "door_params": {
+        "door_x": 1.142,
+        "door_y": -0.085,
+        "door_yaw_deg": -15.0,
+        "door_width": 1.01,
+        "handle_height": 0.823,
+        "door_mass": 9.38,
+        "door_damping": 1.37,
+        "door_frictionloss": 0.37,
+        "handle_stiffness": 1.83
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.7,
+      "max_door_angle_deg": 94.6,
+      "final_door_angle_deg": 94.4,
+      "final_base_pos": [
+        1.8,
+        -0.273,
+        0.302
+      ],
+      "max_finger_force_n": 44.37,
+      "video": null
+    },
+    {
+      "seed": 105,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 17.52,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.82,
+        "insert": 4.56,
+        "grasp": 6.12,
+        "press": 6.82,
+        "push": 8.64,
+        "release": 11.68,
+        "retract": 12.4,
+        "traverse": 14.62,
+        "success": 17.5
+      },
+      "door_params": {
+        "door_x": 1.247,
+        "door_y": -0.121,
+        "door_yaw_deg": 0.3,
+        "door_width": 0.96,
+        "handle_height": 0.848,
+        "door_mass": 9.57,
+        "door_damping": 0.41,
+        "door_frictionloss": 0.44,
+        "handle_stiffness": 1.78
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.6,
+      "max_door_angle_deg": 94.6,
+      "final_door_angle_deg": 94.5,
+      "final_base_pos": [
+        1.929,
+        -0.122,
+        0.297
+      ],
+      "max_finger_force_n": 16.55,
+      "video": null
+    },
+    {
+      "seed": 106,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.9,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.82,
+        "insert": 5.94,
+        "grasp": 7.5,
+        "press": 8.2,
+        "push": 9.76,
+        "release": 12.8,
+        "retract": 13.52,
+        "traverse": 16.38,
+        "success": 18.88
+      },
+      "door_params": {
+        "door_x": 0.914,
+        "door_y": -0.113,
+        "door_yaw_deg": -1.4,
+        "door_width": 1.046,
+        "handle_height": 0.778,
+        "door_mass": 14.68,
+        "door_damping": 0.29,
+        "door_frictionloss": 0.18,
+        "handle_stiffness": 1.31
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.9,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 90.8,
+      "final_base_pos": [
+        1.602,
+        -0.144,
+        0.3
+      ],
+      "max_finger_force_n": 34.69,
+      "video": null
+    },
+    {
+      "seed": 107,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.54,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 3.44,
+        "insert": 5.62,
+        "grasp": 7.18,
+        "press": 7.88,
+        "push": 9.34,
+        "release": 12.78,
+        "retract": 13.5,
+        "traverse": 15.76,
+        "success": 18.52
+      },
+      "door_params": {
+        "door_x": 1.067,
+        "door_y": 0.001,
+        "door_yaw_deg": 9.4,
+        "door_width": 0.962,
+        "handle_height": 0.938,
+        "door_mass": 10.42,
+        "door_damping": 0.18,
+        "door_frictionloss": 0.22,
+        "handle_stiffness": 1.07
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.4,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 93.0,
+      "final_base_pos": [
+        1.739,
+        0.111,
+        0.298
+      ],
+      "max_finger_force_n": 10.4,
+      "video": null
+    },
+    {
+      "seed": 108,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.24,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 3.26,
+        "insert": 5.34,
+        "grasp": 6.9,
+        "press": 7.6,
+        "push": 9.18,
+        "release": 12.68,
+        "retract": 13.4,
+        "traverse": 15.6,
+        "success": 18.22
+      },
+      "door_params": {
+        "door_x": 1.121,
+        "door_y": -0.115,
+        "door_yaw_deg": -6.0,
+        "door_width": 1.014,
+        "handle_height": 0.919,
+        "door_mass": 8.16,
+        "door_damping": 0.18,
+        "door_frictionloss": 0.25,
+        "handle_stiffness": 1.51
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 36.5,
+      "max_door_angle_deg": 94.6,
+      "final_door_angle_deg": 94.3,
+      "final_base_pos": [
+        1.797,
+        -0.19,
+        0.298
+      ],
+      "max_finger_force_n": 9.78,
+      "video": null
+    },
+    {
+      "seed": 109,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.12,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 3.7,
+        "insert": 5.18,
+        "grasp": 6.74,
+        "press": 7.44,
+        "push": 9.3,
+        "release": 12.18,
+        "retract": 12.9,
+        "traverse": 15.14,
+        "success": 18.1
+      },
+      "door_params": {
+        "door_x": 1.194,
+        "door_y": 0.075,
+        "door_yaw_deg": -6.7,
+        "door_width": 0.936,
+        "handle_height": 0.841,
+        "door_mass": 11.39,
+        "door_damping": 0.39,
+        "door_frictionloss": 0.09,
+        "handle_stiffness": 1.67
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.5,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 92.7,
+      "final_base_pos": [
+        1.869,
+        -0.008,
+        0.302
+      ],
+      "max_finger_force_n": 17.27,
+      "video": null
+    },
+    {
+      "seed": 110,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 17.52,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 3.06,
+        "insert": 4.9,
+        "grasp": 6.46,
+        "press": 7.16,
+        "push": 8.6,
+        "release": 11.98,
+        "retract": 12.7,
+        "traverse": 14.94,
+        "success": 17.5
+      },
+      "door_params": {
+        "door_x": 1.079,
+        "door_y": 0.064,
+        "door_yaw_deg": 0.1,
+        "door_width": 1.033,
+        "handle_height": 0.881,
+        "door_mass": 8.16,
+        "door_damping": 1.58,
+        "door_frictionloss": 0.05,
+        "handle_stiffness": 0.96
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.9,
+      "max_door_angle_deg": 94.6,
+      "final_door_angle_deg": 93.9,
+      "final_base_pos": [
+        1.762,
+        0.058,
+        0.297
+      ],
+      "max_finger_force_n": 13.89,
+      "video": null
+    },
+    {
+      "seed": 111,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.06,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.8,
+        "insert": 5.0,
+        "grasp": 6.56,
+        "press": 7.26,
+        "push": 8.78,
+        "release": 11.98,
+        "retract": 12.7,
+        "traverse": 14.9,
+        "success": 18.04
+      },
+      "door_params": {
+        "door_x": 0.959,
+        "door_y": 0.002,
+        "door_yaw_deg": 6.3,
+        "door_width": 0.838,
+        "handle_height": 0.934,
+        "door_mass": 12.91,
+        "door_damping": 0.24,
+        "door_frictionloss": 0.4,
+        "handle_stiffness": 1.2
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.5,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 94.3,
+      "final_base_pos": [
+        1.635,
+        0.048,
+        0.299
+      ],
+      "max_finger_force_n": 11.99,
+      "video": null
+    }
+  ]
+}

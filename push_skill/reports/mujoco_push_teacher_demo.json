@@ -1,0 +1,108 @@
+{
+  "passed": 3,
+  "total": 3,
+  "results": [
+    {
+      "direction": "forward",
+      "seed": 42,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 15.04,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 2.44,
+        "contact": 4.88,
+        "push": 5.98,
+        "stop": 9.4,
+        "backoff": 10.12,
+        "retract": 12.46,
+        "success": 15.02
+      },
+      "push_dist_m": 0.605,
+      "lateral_drift_m": -0.027,
+      "arm_contact_s": 4.64,
+      "max_pad_force_n": 53.9,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "min_clearances_mm": {
+        "self": 60.3,
+        "body_box": 293.2,
+        "protected_box": 45.4,
+        "pad_box": -34.2,
+        "arm_floor": 241.1
+      },
+      "video": "/workspace/project/go2-piper-RL-Sim2Sim2Real/push_skill/reports/push_forward_teacher_mujoco.mp4"
+    },
+    {
+      "direction": "left",
+      "seed": 42,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 24.6,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 5.96,
+        "pre_reach": 12.2,
+        "contact": 14.52,
+        "push": 15.58,
+        "stop": 19.26,
+        "backoff": 19.98,
+        "retract": 22.18,
+        "success": 24.58
+      },
+      "push_dist_m": 0.596,
+      "lateral_drift_m": 0.023,
+      "arm_contact_s": 4.81,
+      "max_pad_force_n": 51.67,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "min_clearances_mm": {
+        "self": 41.2,
+        "body_box": 250.8,
+        "protected_box": 46.2,
+        "pad_box": -28.6,
+        "arm_floor": 251.2
+      },
+      "video": "/workspace/project/go2-piper-RL-Sim2Sim2Real/push_skill/reports/push_left_teacher_mujoco.mp4"
+    },
+    {
+      "direction": "right",
+      "seed": 42,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 25.1,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 5.32,
+        "pre_reach": 12.78,
+        "contact": 15.08,
+        "push": 16.14,
+        "stop": 19.78,
+        "backoff": 20.5,
+        "retract": 22.68,
+        "success": 25.08
+      },
+      "push_dist_m": 0.598,
+      "lateral_drift_m": -0.032,
+      "arm_contact_s": 4.78,
+      "max_pad_force_n": 49.98,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "min_clearances_mm": {
+        "self": 42.5,
+        "body_box": 242.3,
+        "protected_box": 39.0,
+        "pad_box": -28.4,
+        "arm_floor": 250.7
+      },
+      "video": "/workspace/project/go2-piper-RL-Sim2Sim2Real/push_skill/reports/push_right_teacher_mujoco.mp4"
+    }
+  ]
+}

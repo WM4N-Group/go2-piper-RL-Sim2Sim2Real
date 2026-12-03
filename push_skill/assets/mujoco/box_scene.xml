@@ -1,0 +1,25 @@
+<mujoco model="go2_standard_piper_box_push_scene">
+  <include file="go2_piper_standard_push.xml" />
+  <option timestep="0.002" gravity="0 0 -9.81" iterations="80" />
+  <visual>
+    <global offwidth="1280" offheight="720" />
+    <map znear="0.01" zfar="20" />
+    <headlight ambient="0.48 0.48 0.48" diffuse="0.65 0.65 0.65" />
+  </visual>
+  <asset>
+    <texture name="grid_tex" type="2d" builtin="checker" width="512" height="512" rgb1="0.58 0.61 0.65" rgb2="0.46 0.49 0.53" />
+    <material name="floor_mat" texture="grid_tex" texrepeat="16 16" texuniform="true" reflectance="0.05" />
+    <material name="box_cardboard" rgba="0.76 0.56 0.32 1" />
+    <material name="target_mat" rgba="0.18 0.75 0.35 0.45" />
+  </asset>
+  <worldbody>
+    <light pos="0.5 -2.0 3.5" dir="-0.1 0.3 -1" directional="true" />
+    <light pos="2.5 2.0 3.5" dir="-0.3 -0.2 -1" directional="true" diffuse="0.35 0.35 0.35" />
+    <geom name="ground" type="plane" size="0 0 0.05" material="floor_mat" friction="0.9 0.01 0.001" />
+    <geom name="target_zone_visual" type="box" pos="1.7000 0.0000 0.002" size="0.2000 0.2500 0.002" material="target_mat" contype="0" conaffinity="0" />
+    <body name="box" pos="1.1500 0.0000 0.2000">
+      <freejoint name="box_freejoint" />
+      <geom name="box_geom" type="box" size="0.2000 0.2500 0.2000" mass="2.000" material="box_cardboard" friction="0.3500 0.005 0.0001" condim="4" />
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,942 @@
+{
+  "passed": 18,
+  "total": 18,
+  "results": [
+    {
+      "direction": "forward",
+      "side_mode": "face_forward",
+      "seed": 100,
+      "box_params": {
+        "size_xyz": [
+          0.332,
+          0.349,
+          0.455
+        ],
+        "box_yaw_deg": 3.5,
+        "mass_kg": 2.58,
+        "friction": 0.4,
+        "start_xy": [
+          1.244,
+          0.023
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 17.52,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.26,
+        "contact": 5.8,
+        "push": 7.4,
+        "stop": 11.74,
+        "backoff": 12.4,
+        "retract": 14.68,
+        "success": 17.5
+      },
+      "push_dist_m": 0.576,
+      "lateral_drift_m": 0.014,
+      "arm_contact_s": 5.38,
+      "max_pad_force_n": 65.07,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 35.55,
+      "max_front_body_x_m": 1.411,
+      "min_body_behind_box_front_m": 0.174,
+      "min_head_cam_box_px": 374,
+      "min_clearances_mm": {
+        "self": 23.4,
+        "body_box": 201.1,
+        "protected_box": 0.5,
+        "pad_box": -9.4,
+        "arm_floor": 155.5
+      },
+      "video": null
+    },
+    {
+      "direction": "forward",
+      "side_mode": "face_forward",
+      "seed": 101,
+      "box_params": {
+        "size_xyz": [
+          0.421,
+          0.47,
+          0.319
+        ],
+        "box_yaw_deg": 15.2,
+        "mass_kg": 2.74,
+        "friction": 0.29,
+        "start_xy": [
+          1.268,
+          -0.034
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 17.48,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 2.32,
+        "contact": 5.0,
+        "push": 6.94,
+        "stop": 11.5,
+        "backoff": 12.16,
+        "retract": 14.46,
+        "success": 17.46
+      },
+      "push_dist_m": 0.591,
+      "lateral_drift_m": -0.042,
+      "arm_contact_s": 5.32,
+      "max_pad_force_n": 75.29,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "max_front_body_x_m": 1.37,
+      "min_body_behind_box_front_m": 0.227,
+      "min_head_cam_box_px": 0,
+      "min_clearances_mm": {
+        "self": 20.5,
+        "body_box": 269.3,
+        "protected_box": 22.6,
+        "pad_box": -10.9,
+        "arm_floor": 96.7
+      },
+      "video": null
+    },
+    {
+      "direction": "forward",
+      "side_mode": "face_forward",
+      "seed": 102,
+      "box_params": {
+        "size_xyz": [
+          0.428,
+          0.405,
+          0.397
+        ],
+        "box_yaw_deg": -1.3,
+        "mass_kg": 2.78,
+        "friction": 0.33,
+        "start_xy": [
+          1.095,
+          0.021
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 16.46,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 1.84,
+        "contact": 4.38,
+        "push": 5.92,
+        "stop": 10.66,
+        "backoff": 11.32,
+        "retract": 13.64,
+        "success": 16.44
+      },
+      "push_dist_m": 0.582,
+      "lateral_drift_m": 0.031,
+      "arm_contact_s": 5.84,
+      "max_pad_force_n": 69.11,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "max_front_body_x_m": 1.212,
+      "min_body_behind_box_front_m": 0.244,
+      "min_head_cam_box_px": 342,
+      "min_clearances_mm": {
+        "self": 26.3,
+        "body_box": 256.9,
+        "protected_box": 19.4,
+        "pad_box": -6.0,
+        "arm_floor": 157.6
+      },
+      "video": null
+    },
+    {
+      "direction": "forward",
+      "side_mode": "face_forward",
+      "seed": 103,
+      "box_params": {
+        "size_xyz": [
+          0.313,
+          0.529,
+          0.432
+        ],
+        "box_yaw_deg": -14.3,
+        "mass_kg": 1.58,
+        "friction": 0.35,
+        "start_xy": [
+          1.129,
+          -0.066
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 15.82,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 2.22,
+        "contact": 4.68,
+        "push": 6.38,
+        "stop": 10.04,
+        "backoff": 10.7,
+        "retract": 13.04,
+        "success": 15.8
+      },
+      "push_dist_m": 0.599,
+      "lateral_drift_m": -0.001,
+      "arm_contact_s": 4.36,
+      "max_pad_force_n": 53.06,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "max_front_body_x_m": 1.272,
+      "min_body_behind_box_front_m": 0.256,
+      "min_head_cam_box_px": 549,
+      "min_clearances_mm": {
+        "self": 30.6,
+        "body_box": 311.6,
+        "protected_box": 34.2,
+        "pad_box": -6.2,
+        "arm_floor": 189.9
+      },
+      "video": null
+    },
+    {
+      "direction": "forward",
+      "side_mode": "face_forward",
+      "seed": 104,
+      "box_params": {
+        "size_xyz": [
+          0.319,
+          0.368,
+          0.335
+        ],
+        "box_yaw_deg": 9.1,
+        "mass_kg": 2.47,
+        "friction": 0.3,
+        "start_xy": [
+          1.244,
+          0.046
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 17.74,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 2.84,
+        "contact": 5.52,
+        "push": 7.28,
+        "stop": 11.72,
+        "backoff": 12.38,
+        "retract": 14.68,
+        "success": 17.72
+      },
+      "push_dist_m": 0.585,
+      "lateral_drift_m": -0.057,
+      "arm_contact_s": 5.49,
+      "max_pad_force_n": 63.84,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "max_front_body_x_m": 1.392,
+      "min_body_behind_box_front_m": 0.226,
+      "min_head_cam_box_px": 0,
+      "min_clearances_mm": {
+        "self": 21.3,
+        "body_box": 274.0,
+        "protected_box": 16.6,
+        "pad_box": -7.6,
+        "arm_floor": 93.7
+      },
+      "video": null
+    },
+    {
+      "direction": "forward",
+      "side_mode": "face_forward",
+      "seed": 105,
+      "box_params": {
+        "size_xyz": [
+          0.297,
+          0.451,
+          0.339
+        ],
+        "box_yaw_deg": -10.6,
+        "mass_kg": 2.77,
+        "friction": 0.33,
+        "start_xy": [
+          1.2,
+          0.118
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.12,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.24,
+        "contact": 5.88,
+        "push": 7.68,
+        "stop": 13.16,
+        "backoff": 13.82,
+        "retract": 16.14,
+        "success": 19.1
+      },
+      "push_dist_m": 0.565,
+      "lateral_drift_m": 0.014,
+      "arm_contact_s": 6.5,
+      "max_pad_force_n": 66.25,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 37.55,
+      "max_front_body_x_m": 1.365,
+      "min_body_behind_box_front_m": 0.15,
+      "min_head_cam_box_px": 223,
+      "min_clearances_mm": {
+        "self": 19.9,
+        "body_box": 208.9,
+        "protected_box": 0.5,
+        "pad_box": -9.3,
+        "arm_floor": 121.3
+      },
+      "video": null
+    },
+    {
+      "direction": "left",
+      "side_mode": "face_forward",
+      "seed": 100,
+      "box_params": {
+        "size_xyz": [
+          0.332,
+          0.349,
+          0.455
+        ],
+        "box_yaw_deg": 3.5,
+        "mass_kg": 2.58,
+        "friction": 0.4,
+        "start_xy": [
+          1.244,
+          0.023
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.7,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.54,
+        "contact": 6.64,
+        "push": 8.54,
+        "stop": 14.16,
+        "backoff": 14.82,
+        "retract": 16.76,
+        "success": 19.68
+      },
+      "push_dist_m": 0.575,
+      "lateral_drift_m": -0.145,
+      "arm_contact_s": 6.49,
+      "max_pad_force_n": 49.81,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 11.98,
+      "max_front_body_x_m": 1.075,
+      "min_body_behind_box_front_m": 0.087,
+      "min_head_cam_box_px": 245,
+      "min_clearances_mm": {
+        "self": 36.1,
+        "body_box": 131.0,
+        "protected_box": 0.6,
+        "pad_box": -27.8,
+        "arm_floor": 126.0
+      },
+      "video": null
+    },
+    {
+      "direction": "left",
+      "side_mode": "face_forward",
+      "seed": 101,
+      "box_params": {
+        "size_xyz": [
+          0.421,
+          0.47,
+          0.319
+        ],
+        "box_yaw_deg": 15.2,
+        "mass_kg": 2.74,
+        "friction": 0.29,
+        "start_xy": [
+          1.268,
+          -0.034
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 20.1,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.3,
+        "contact": 6.64,
+        "push": 8.32,
+        "stop": 14.54,
+        "backoff": 15.2,
+        "retract": 17.06,
+        "success": 20.08
+      },
+      "push_dist_m": 0.579,
+      "lateral_drift_m": -0.244,
+      "arm_contact_s": 7.26,
+      "max_pad_force_n": 61.97,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "max_front_body_x_m": 1.004,
+      "min_body_behind_box_front_m": 0.073,
+      "min_head_cam_box_px": 0,
+      "min_clearances_mm": {
+        "self": 8.8,
+        "body_box": 196.3,
+        "protected_box": -3.7,
+        "pad_box": -38.3,
+        "arm_floor": 122.7
+      },
+      "video": null
+    },
+    {
+      "direction": "left",
+      "side_mode": "face_forward",
+      "seed": 102,
+      "box_params": {
+        "size_xyz": [
+          0.428,
+          0.405,
+          0.397
+        ],
+        "box_yaw_deg": -1.3,
+        "mass_kg": 2.78,
+        "friction": 0.33,
+        "start_xy": [
+          1.095,
+          0.021
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 20.24,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 2.78,
+        "contact": 5.74,
+        "push": 7.64,
+        "stop": 14.88,
+        "backoff": 15.54,
+        "retract": 17.42,
+        "success": 20.22
+      },
+      "push_dist_m": 0.563,
+      "lateral_drift_m": -0.16,
+      "arm_contact_s": 6.19,
+      "max_pad_force_n": 51.02,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 64.88,
+      "max_front_body_x_m": 0.79,
+      "min_body_behind_box_front_m": 0.086,
+      "min_head_cam_box_px": 506,
+      "min_clearances_mm": {
+        "self": 58.6,
+        "body_box": 111.5,
+        "protected_box": 0.4,
+        "pad_box": -41.8,
+        "arm_floor": 145.3
+      },
+      "video": null
+    },
+    {
+      "direction": "left",
+      "side_mode": "face_forward",
+      "seed": 103,
+      "box_params": {
+        "size_xyz": [
+          0.313,
+          0.529,
+          0.432
+        ],
+        "box_yaw_deg": -14.3,
+        "mass_kg": 1.58,
+        "friction": 0.35,
+        "start_xy": [
+          1.129,
+          -0.066
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.98,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.6,
+        "contact": 6.2,
+        "push": 8.1,
+        "stop": 13.42,
+        "backoff": 14.08,
+        "retract": 15.96,
+        "success": 18.96
+      },
+      "push_dist_m": 0.579,
+      "lateral_drift_m": -0.173,
+      "arm_contact_s": 6.28,
+      "max_pad_force_n": 44.08,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "max_front_body_x_m": 0.879,
+      "min_body_behind_box_front_m": 0.082,
+      "min_head_cam_box_px": 496,
+      "min_clearances_mm": {
+        "self": 60.3,
+        "body_box": 153.6,
+        "protected_box": 6.6,
+        "pad_box": -3.9,
+        "arm_floor": 183.9
+      },
+      "video": null
+    },
+    {
+      "direction": "left",
+      "side_mode": "face_forward",
+      "seed": 104,
+      "box_params": {
+        "size_xyz": [
+          0.319,
+          0.368,
+          0.335
+        ],
+        "box_yaw_deg": 9.1,
+        "mass_kg": 2.47,
+        "friction": 0.3,
+        "start_xy": [
+          1.244,
+          0.046
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.98,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.9,
+        "contact": 6.92,
+        "push": 8.7,
+        "stop": 14.46,
+        "backoff": 15.12,
+        "retract": 16.96,
+        "success": 19.96
+      },
+      "push_dist_m": 0.57,
+      "lateral_drift_m": -0.215,
+      "arm_contact_s": 6.81,
+      "max_pad_force_n": 57.19,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 14.99,
+      "max_front_body_x_m": 1.069,
+      "min_body_behind_box_front_m": 0.082,
+      "min_head_cam_box_px": 299,
+      "min_clearances_mm": {
+        "self": 23.6,
+        "body_box": 142.5,
+        "protected_box": 0.4,
+        "pad_box": -34.9,
+        "arm_floor": 137.3
+      },
+      "video": null
+    },
+    {
+      "direction": "left",
+      "side_mode": "face_forward",
+      "seed": 105,
+      "box_params": {
+        "size_xyz": [
+          0.297,
+          0.451,
+          0.339
+        ],
+        "box_yaw_deg": -10.6,
+        "mass_kg": 2.77,
+        "friction": 0.33,
+        "start_xy": [
+          1.2,
+          0.118
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.5,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.5,
+        "contact": 6.38,
+        "push": 8.28,
+        "stop": 14.04,
+        "backoff": 14.7,
+        "retract": 16.48,
+        "success": 19.48
+      },
+      "push_dist_m": 0.566,
+      "lateral_drift_m": -0.105,
+      "arm_contact_s": 6.75,
+      "max_pad_force_n": 54.08,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "max_front_body_x_m": 0.943,
+      "min_body_behind_box_front_m": 0.087,
+      "min_head_cam_box_px": 178,
+      "min_clearances_mm": {
+        "self": 38.7,
+        "body_box": 129.9,
+        "protected_box": 4.6,
+        "pad_box": -4.4,
+        "arm_floor": 133.5
+      },
+      "video": null
+    },
+    {
+      "direction": "right",
+      "side_mode": "face_forward",
+      "seed": 100,
+      "box_params": {
+        "size_xyz": [
+          0.332,
+          0.349,
+          0.455
+        ],
+        "box_yaw_deg": 3.5,
+        "mass_kg": 2.58,
+        "friction": 0.4,
+        "start_xy": [
+          1.244,
+          0.023
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.98,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 4.02,
+        "contact": 6.94,
+        "push": 8.76,
+        "stop": 14.64,
+        "backoff": 15.3,
+        "retract": 17.18,
+        "success": 19.96
+      },
+      "push_dist_m": 0.598,
+      "lateral_drift_m": 0.205,
+      "arm_contact_s": 6.71,
+      "max_pad_force_n": 57.25,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 18.87,
+      "max_front_body_x_m": 1.062,
+      "min_body_behind_box_front_m": 0.08,
+      "min_head_cam_box_px": 339,
+      "min_clearances_mm": {
+        "self": 44.9,
+        "body_box": 114.3,
+        "protected_box": 0.6,
+        "pad_box": -6.7,
+        "arm_floor": 133.2
+      },
+      "video": null
+    },
+    {
+      "direction": "right",
+      "side_mode": "face_forward",
+      "seed": 101,
+      "box_params": {
+        "size_xyz": [
+          0.421,
+          0.47,
+          0.319
+        ],
+        "box_yaw_deg": 15.2,
+        "mass_kg": 2.74,
+        "friction": 0.29,
+        "start_xy": [
+          1.268,
+          -0.034
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 22.24,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.72,
+        "contact": 6.5,
+        "push": 8.28,
+        "stop": 16.74,
+        "backoff": 17.4,
+        "retract": 19.22,
+        "success": 22.22
+      },
+      "push_dist_m": 0.551,
+      "lateral_drift_m": 0.277,
+      "arm_contact_s": 5.98,
+      "max_pad_force_n": 62.32,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 56.42,
+      "max_front_body_x_m": 1.15,
+      "min_body_behind_box_front_m": 0.076,
+      "min_head_cam_box_px": 86,
+      "min_clearances_mm": {
+        "self": 49.3,
+        "body_box": 154.1,
+        "protected_box": -9.9,
+        "pad_box": -46.6,
+        "arm_floor": 120.9
+      },
+      "video": null
+    },
+    {
+      "direction": "right",
+      "side_mode": "face_forward",
+      "seed": 102,
+      "box_params": {
+        "size_xyz": [
+          0.428,
+          0.405,
+          0.397
+        ],
+        "box_yaw_deg": -1.3,
+        "mass_kg": 2.78,
+        "friction": 0.33,
+        "start_xy": [
+          1.095,
+          0.021
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.4,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.66,
+        "contact": 6.52,
+        "push": 8.42,
+        "stop": 14.32,
+        "backoff": 14.98,
+        "retract": 16.74,
+        "success": 19.38
+      },
+      "push_dist_m": 0.574,
+      "lateral_drift_m": 0.169,
+      "arm_contact_s": 5.18,
+      "max_pad_force_n": 49.98,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 65.64,
+      "max_front_body_x_m": 0.82,
+      "min_body_behind_box_front_m": 0.068,
+      "min_head_cam_box_px": 651,
+      "min_clearances_mm": {
+        "self": 60.3,
+        "body_box": 96.0,
+        "protected_box": 0.4,
+        "pad_box": -27.2,
+        "arm_floor": 158.6
+      },
+      "video": null
+    },
+    {
+      "direction": "right",
+      "side_mode": "face_forward",
+      "seed": 103,
+      "box_params": {
+        "size_xyz": [
+          0.313,
+          0.529,
+          0.432
+        ],
+        "box_yaw_deg": -14.3,
+        "mass_kg": 1.58,
+        "friction": 0.35,
+        "start_xy": [
+          1.129,
+          -0.066
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.52,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.4,
+        "contact": 6.4,
+        "push": 8.04,
+        "stop": 12.88,
+        "backoff": 13.54,
+        "retract": 15.5,
+        "success": 18.5
+      },
+      "push_dist_m": 0.584,
+      "lateral_drift_m": 0.177,
+      "arm_contact_s": 5.7,
+      "max_pad_force_n": 28.57,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 11.26,
+      "max_front_body_x_m": 1.024,
+      "min_body_behind_box_front_m": 0.07,
+      "min_head_cam_box_px": 682,
+      "min_clearances_mm": {
+        "self": 60.3,
+        "body_box": 188.2,
+        "protected_box": 0.3,
+        "pad_box": -7.3,
+        "arm_floor": 184.4
+      },
+      "video": null
+    },
+    {
+      "direction": "right",
+      "side_mode": "face_forward",
+      "seed": 104,
+      "box_params": {
+        "size_xyz": [
+          0.319,
+          0.368,
+          0.335
+        ],
+        "box_yaw_deg": 9.1,
+        "mass_kg": 2.47,
+        "friction": 0.3,
+        "start_xy": [
+          1.244,
+          0.046
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.46,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 3.72,
+        "contact": 6.54,
+        "push": 8.38,
+        "stop": 14.26,
+        "backoff": 14.92,
+        "retract": 16.72,
+        "success": 19.44
+      },
+      "push_dist_m": 0.581,
+      "lateral_drift_m": 0.19,
+      "arm_contact_s": 6.78,
+      "max_pad_force_n": 54.86,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 30.09,
+      "max_front_body_x_m": 1.047,
+      "min_body_behind_box_front_m": 0.079,
+      "min_head_cam_box_px": 145,
+      "min_clearances_mm": {
+        "self": 54.3,
+        "body_box": 130.0,
+        "protected_box": 0.9,
+        "pad_box": -6.6,
+        "arm_floor": 143.9
+      },
+      "video": null
+    },
+    {
+      "direction": "right",
+      "side_mode": "face_forward",
+      "seed": 105,
+      "box_params": {
+        "size_xyz": [
+          0.297,
+          0.451,
+          0.339
+        ],
+        "box_yaw_deg": -10.6,
+        "mass_kg": 2.77,
+        "friction": 0.33,
+        "start_xy": [
+          1.2,
+          0.118
+        ]
+      },
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.94,
+      "phase_times": {
+        "navigate": 0.0,
+        "align": 0.0,
+        "pre_reach": 4.22,
+        "contact": 7.24,
+        "push": 9.14,
+        "stop": 14.72,
+        "backoff": 15.38,
+        "retract": 17.2,
+        "success": 19.92
+      },
+      "push_dist_m": 0.595,
+      "lateral_drift_m": 0.224,
+      "arm_contact_s": 6.7,
+      "max_pad_force_n": 44.29,
+      "non_arm_impulse_ns": 0.0,
+      "self_force_peak_n": 0.0,
+      "forbidden_box_force_peak_n": 0.0,
+      "max_front_body_x_m": 1.148,
+      "min_body_behind_box_front_m": 0.069,
+      "min_head_cam_box_px": 443,
+      "min_clearances_mm": {
+        "self": 54.6,
+        "body_box": 149.7,
+        "protected_box": 1.4,
+        "pad_box": -17.3,
+        "arm_floor": 142.3
+      },
+      "video": null
+    }
+  ]
+}

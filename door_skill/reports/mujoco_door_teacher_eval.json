@@ -1,0 +1,262 @@
+{
+  "passed": 8,
+  "total": 8,
+  "results": [
+    {
+      "seed": 100,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.68,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.22,
+        "insert": 3.9,
+        "grasp": 5.46,
+        "press": 6.16,
+        "push": 9.8,
+        "release": 12.54,
+        "retract": 13.26,
+        "traverse": 15.5,
+        "success": 18.66
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.8,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 84.4,
+      "final_base_pos": [
+        1.577,
+        0.011,
+        0.299
+      ],
+      "max_finger_force_n": 17.33,
+      "video": null,
+      "handle_height_m": 0.83
+    },
+    {
+      "seed": 101,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.0,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.14,
+        "insert": 3.98,
+        "grasp": 5.54,
+        "press": 6.24,
+        "push": 10.02,
+        "release": 12.74,
+        "retract": 13.46,
+        "traverse": 15.7,
+        "success": 18.98
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.8,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 83.1,
+      "final_base_pos": [
+        1.589,
+        0.012,
+        0.296
+      ],
+      "max_finger_force_n": 16.24,
+      "video": null,
+      "handle_height_m": 0.83
+    },
+    {
+      "seed": 102,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 19.2,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.68,
+        "insert": 4.42,
+        "grasp": 5.98,
+        "press": 6.68,
+        "push": 10.32,
+        "release": 13.06,
+        "retract": 13.78,
+        "traverse": 16.02,
+        "success": 19.18
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.9,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 86.2,
+      "final_base_pos": [
+        1.579,
+        0.011,
+        0.298
+      ],
+      "max_finger_force_n": 17.03,
+      "video": null,
+      "handle_height_m": 0.83
+    },
+    {
+      "seed": 103,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 17.52,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.56,
+        "insert": 4.5,
+        "grasp": 6.06,
+        "press": 6.76,
+        "push": 8.64,
+        "release": 11.42,
+        "retract": 12.14,
+        "traverse": 14.36,
+        "success": 17.5
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.8,
+      "max_door_angle_deg": 94.8,
+      "final_door_angle_deg": 81.1,
+      "final_base_pos": [
+        1.581,
+        0.01,
+        0.296
+      ],
+      "max_finger_force_n": 16.88,
+      "video": null,
+      "handle_height_m": 0.83
+    },
+    {
+      "seed": 104,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 18.42,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.22,
+        "insert": 5.28,
+        "grasp": 6.84,
+        "press": 7.54,
+        "push": 9.1,
+        "release": 11.78,
+        "retract": 12.5,
+        "traverse": 15.36,
+        "success": 18.4
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.7,
+      "max_door_angle_deg": 94.8,
+      "final_door_angle_deg": 76.1,
+      "final_base_pos": [
+        1.588,
+        0.006,
+        0.295
+      ],
+      "max_finger_force_n": 35.01,
+      "video": null,
+      "handle_height_m": 0.78
+    },
+    {
+      "seed": 105,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 17.02,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.36,
+        "insert": 4.44,
+        "grasp": 6.0,
+        "press": 6.7,
+        "push": 8.12,
+        "release": 10.84,
+        "retract": 11.56,
+        "traverse": 13.8,
+        "success": 17.0
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.7,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 82.3,
+      "final_base_pos": [
+        1.579,
+        0.011,
+        0.296
+      ],
+      "max_finger_force_n": 18.04,
+      "video": null,
+      "handle_height_m": 0.8
+    },
+    {
+      "seed": 106,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 17.18,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.12,
+        "insert": 4.34,
+        "grasp": 5.9,
+        "press": 6.6,
+        "push": 8.14,
+        "release": 11.16,
+        "retract": 11.88,
+        "traverse": 14.08,
+        "success": 17.16
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 38.2,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 86.9,
+      "final_base_pos": [
+        1.58,
+        0.013,
+        0.299
+      ],
+      "max_finger_force_n": 15.84,
+      "video": null,
+      "handle_height_m": 0.87
+    },
+    {
+      "seed": 107,
+      "success": true,
+      "failure": null,
+      "final_phase": "success",
+      "duration_s": 17.5,
+      "phase_times": {
+        "approach": 0.0,
+        "pregrasp": 2.34,
+        "insert": 4.48,
+        "grasp": 6.04,
+        "press": 6.74,
+        "push": 8.32,
+        "release": 11.52,
+        "retract": 12.24,
+        "traverse": 14.46,
+        "success": 17.48
+      },
+      "grasp_ever_valid": true,
+      "latch_unlocked": true,
+      "max_handle_down_deg": 37.6,
+      "max_door_angle_deg": 94.7,
+      "final_door_angle_deg": 83.1,
+      "final_base_pos": [
+        1.582,
+        0.016,
+        0.296
+      ],
+      "max_finger_force_n": 12.92,
+      "video": null,
+      "handle_height_m": 0.9
+    }
+  ]
+}
