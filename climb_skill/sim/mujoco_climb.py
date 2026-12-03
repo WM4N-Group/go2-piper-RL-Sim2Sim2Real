@@ -92,6 +92,7 @@ def run_episode(
     video_path: Path | None = None,
     use_viewer: bool = False,
     realtime: bool = False,
+    backend: str = "auto",
     device: str = "cpu",
 ) -> dict:
     # Create temporary scene XML inside assets_dir so relative robot/mesh paths resolve cleanly, and unlink on exit
@@ -129,6 +130,7 @@ def run_episode(
         skill = ClimbSkill(
             policy_dir=policy_dir,
             cfg=ClimbConfig(cmd_vx=cmd_vx, use_action_delay=use_delay),
+            backend=backend,
             device=device,
         )
         skill.reset()
@@ -264,6 +266,7 @@ def run_episode(
 
     return dict(
         simulator="mujoco",
+        backend=skill.backend_name,
         num_steps=num_steps,
         step_height_m=step_height,
         step_depth_m=step_depth,
@@ -300,6 +303,7 @@ def main() -> int:
     p.add_argument("--seconds", type=float, default=14.0)
     p.add_argument("--no-delay", action="store_true")
     p.add_argument("--depth-mode", choices=["distance", "zplane"], default="distance")
+    p.add_argument("--backend", choices=["auto", "onnx", "jit"], default="auto")
     p.add_argument("--device", default="cpu")
     p.add_argument("--viewer", action="store_true")
     p.add_argument("--headless", action="store_true")
@@ -336,6 +340,7 @@ def main() -> int:
                 depth_mode=args.depth_mode,
                 video_path=vid,
                 use_viewer=False,
+                backend=args.backend,
                 device=args.device,
             )
             results[name] = res
@@ -367,6 +372,7 @@ def main() -> int:
         video_path=args.video,
         use_viewer=args.viewer and not args.headless,
         realtime=args.realtime,
+        backend=args.backend,
         device=args.device,
     )
     if args.report is not None:

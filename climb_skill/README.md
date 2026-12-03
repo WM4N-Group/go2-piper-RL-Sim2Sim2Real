@@ -21,6 +21,7 @@
 │   ├── policy.pt            # TorchScript 策略网络（内置速度估计器）
 │   ├── depth_latest.pt      # TorchScript 深度编码器（CNN + GRU 时序记忆）
 │   ├── policy.onnx          # ONNX 策略网络（JIT vs ONNX 误差 2.86e-6）
+│   ├── depth_latest.onnx    # ONNX 循环深度编码器（显式 GRU h_in/h_out，20步误差 2.98e-7，零 PyTorch）
 │   └── climb_contract.json  # 完整契约与来源元数据
 ├── assets/
 │   ├── mujoco/              # 标准 Go2+PiPER MJCF（含精确对齐的 d435i_camera）
@@ -47,7 +48,7 @@
 ```python
 from climb_skill import ClimbSkill, ClimbState
 
-skill = ClimbSkill()   # 默认加载包内 policy/policy.pt + depth_latest.pt
+skill = ClimbSkill()   # 默认在 CPU 上自动加载纯 ONNX (policy.onnx + depth_latest.onnx)，零 PyTorch 依赖
 skill.reset()
 skill.set_speed(0.45)  # 期望爬楼前向速度 [0.30, 0.60] m/s
 
@@ -68,8 +69,8 @@ tau_leg = skill.compute_leg_torque(leg_q_target, state.leg_pos, state.leg_vel)
 ```bash
 cd /workspace/project/go2-piper-RL-Sim2Sim2Real/climb_skill
 
-# 运行 4 组多难度验收（10cm / 14cm斜角15° / 16cm / 18cm，各 6 级）
-MUJOCO_GL=egl /workspace/isaaclab/_isaac_sim/python.sh sim/mujoco_climb.py --headless --suite
+# 运行 4 组多难度纯 ONNX 验收（10cm / 14cm斜角15° / 16cm / 18cm，各 6 级）
+MUJOCO_GL=egl /workspace/isaaclab/_isaac_sim/python.sh sim/mujoco_climb.py --headless --backend onnx --suite
 
 # 自定义台阶高度/级数/斜角并录制带实时深度画中画的视频
 MUJOCO_GL=egl /workspace/isaaclab/_isaac_sim/python.sh sim/mujoco_climb.py \

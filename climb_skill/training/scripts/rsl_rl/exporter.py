@@ -1,5 +1,8 @@
 from isaaclab_rl.rsl_rl.exporter import _TorchPolicyExporter, _OnnxPolicyExporter
-import os, torch, copy
+import copy
+import inspect
+import os
+import torch
 from typing import Any
 
 def export_teacher_policy_as_jit(policy: object, normalizer: object | None, path: str, filename="policy.pt"):
@@ -199,23 +202,35 @@ class _ParkourDeployOnnxDepthEncoderExporter(torch.nn.Module):
         self.depth_encoder = copy.deepcopy(depth_encoder)
         self._image_size = agent_cfg.depth_encoder.depth_shape
         self._num_prop = agent_cfg.estimator.num_prop
-        
-    def forward(self, depth_image, proprioception):
-        return self.depth_encoder(depth_image, proprioception)
+        self._recurrent_size = int(getattr(self.depth_encoder, "recurrent_size", 512))
+
+    def forward(self, depth_image, proprioception, h_in):
+        depth_feat = self.depth_encoder.base_backbone(depth_image)
+        comb = self.depth_encoder.combination_mlp(torch.cat((depth_feat, proprioception), dim=-1))
+        rnn_out, h_out = self.depth_encoder.rnn(comb.unsqueeze(1), h_in)
+        depth_latent_and_yaw = self.depth_encoder.output_mlp(rnn_out.squeeze(1))
+        return depth_latent_and_yaw, h_out
 
     def export(self, path, filename):
         self.to("cpu")
+        self.eval()
         depth_image = torch.zeros(1, *self._image_size)
         proprioception = torch.zeros(1, self._num_prop)
-        torch.onnx.export(
-            self,
-            (depth_image, proprioception),
-            os.path.join(path, filename),
+        h_in = torch.zeros(1, 1, self._recurrent_size)
+        export_kwargs = dict(
             export_params=True,
             opset_version=11,
             verbose=self.verbose,
-            input_names=["depth_image","proprioception"],
-            output_names=["depth_latent_and_yaw"],
+            input_names=["depth_image", "proprioception", "h_in"],
+            output_names=["depth_latent_and_yaw", "h_out"],
             dynamic_axes={},
+        )
+        if "dynamo" in inspect.signature(torch.onnx.export).parameters:
+            export_kwargs["dynamo"] = False
+        torch.onnx.export(
+            self,
+            (depth_image, proprioception, h_in),
+            os.path.join(path, filename),
+            **export_kwargs,
         )
 

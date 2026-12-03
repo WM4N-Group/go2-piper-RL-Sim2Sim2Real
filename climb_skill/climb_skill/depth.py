@@ -1,9 +1,11 @@
-"""Depth image preprocessing and 10 Hz lag buffer matching Isaaclab_Parkour image_features."""
+"""Depth image preprocessing and 10 Hz lag buffer matching Isaaclab_Parkour image_features.
+
+Implemented in pure NumPy (zero PyTorch / torchvision / OpenCV dependency) so ONNX deployment
+works identically in MuJoCo, desktop Python, and Jetson Python 3.8 containers.
+"""
 from __future__ import annotations
 
 import numpy as np
-import torch
-import torchvision
 
 from .contract import (
     CAMERA_FOCAL_MM,
@@ -31,6 +33,77 @@ def make_ray_scale(height: int = CAMERA_RAW_H, width: int = CAMERA_RAW_W) -> np.
     return np.sqrt(1.0 + ((u_idx - cx) / fx) ** 2 + ((v_idx - cy) / fy) ** 2).astype(np.float32)
 
 
+def _bicubic_aa_weight_matrix(in_size: int, out_size: int) -> np.ndarray:
+    """Build 1D antialiased bicubic weight matrix matching torchvision Resize(..., BICUBIC, antialias=True)."""
+    if in_size <= 0 or out_size <= 0:
+        raise ValueError(f"Invalid resize dimensions: {in_size} -> {out_size}")
+    scale = in_size / float(out_size)
+    support = 2.0 * scale if scale > 1.0 else 2.0
+    invscale = 1.0 / scale if scale > 1.0 else 1.0
+
+    centers = (np.arange(out_size, dtype=np.float64) + 0.5) * scale
+    xmin = np.maximum(np.floor(centers - support + 0.5).astype(np.int64), 0)
+    xmax = np.minimum(np.floor(centers + support + 0.5).astype(np.int64), in_size)
+
+    cols = np.arange(in_size, dtype=np.float64)[None, :]
+    valid = (cols >= xmin[:, None]) & (cols < xmax[:, None])
+    x = np.abs((cols + 0.5 - centers[:, None]) * invscale)
+
+    # PIL / PyTorch antialiased bicubic kernel (Keys cubic with a = -0.5)
+    a = -0.5
+    w = np.where(
+        x < 1.0,
+        ((a + 2.0) * x - (a + 3.0)) * x * x + 1.0,
+        np.where(
+            x < 2.0,
+            (((a * x - 5.0 * a) * x) + 8.0 * a) * x - 4.0 * a,
+            0.0,
+        ),
+    )
+    w = np.where(valid, w, 0.0)
+    w_sum = np.sum(w, axis=1, keepdims=True)
+    return np.divide(w, w_sum, out=np.zeros_like(w), where=w_sum != 0.0).astype(np.float32)
+
+
+def bicubic_resize_aa(
+    img: np.ndarray,
+    out_h: int = CAMERA_OUT_H,
+    out_w: int = CAMERA_OUT_W,
+    _cache: dict[tuple[int, int], np.ndarray] | None = None,
+) -> np.ndarray:
+    """Pure-NumPy antialiased bicubic resize matching torchvision.transforms.Resize((out_h, out_w), BICUBIC)."""
+    arr = np.asarray(img, dtype=np.float32)
+    if arr.ndim != 2:
+        raise ValueError(f"Expected 2D depth image, got shape {arr.shape}")
+    in_h, in_w = arr.shape
+    if in_h == out_h and in_w == out_w:
+        return arr.copy()
+
+    if _cache is None:
+        wy = _bicubic_aa_weight_matrix(in_h, out_h) if in_h != out_h else None
+        wx = _bicubic_aa_weight_matrix(in_w, out_w) if in_w != out_w else None
+    else:
+        wy = None
+        if in_h != out_h:
+            wy = _cache.get((in_h, out_h))
+            if wy is None:
+                wy = _bicubic_aa_weight_matrix(in_h, out_h)
+                _cache[(in_h, out_h)] = wy
+        wx = None
+        if in_w != out_w:
+            wx = _cache.get((in_w, out_w))
+            if wx is None:
+                wx = _bicubic_aa_weight_matrix(in_w, out_w)
+                _cache[(in_w, out_w)] = wx
+
+    out = arr
+    if wy is not None:
+        out = wy @ out
+    if wx is not None:
+        out = out @ wx.T
+    return out.astype(np.float32)
+
+
 class DepthProcessor:
     """Reproduces Isaaclab_Parkour's depth cropping, bicubic resize, normalization, and 2-frame buffer."""
 
@@ -38,10 +111,7 @@ class DepthProcessor:
         self.max_distance = float(max_distance)
         self.lag_frames = int(lag_frames)
         self._ray_scale = make_ray_scale(CAMERA_RAW_H, CAMERA_RAW_W)
-        self._resize = torchvision.transforms.Resize(
-            (CAMERA_OUT_H, CAMERA_OUT_W),
-            interpolation=torchvision.transforms.InterpolationMode.BICUBIC,
-        )
+        self._resize_cache: dict[tuple[int, int], np.ndarray] = {}
         self._buffer: list[np.ndarray] = []
 
     def reset(self) -> None:
@@ -62,7 +132,7 @@ class DepthProcessor:
         # Exact IsaacLab crop: [:-2, 4:-4]
         if arr.shape[0] > 4 and arr.shape[1] > 10:
             arr = arr[:-2, 4:-4]
-        resized = self._resize(torch.from_numpy(arr)[None, ...]).squeeze(0).numpy()
+        resized = bicubic_resize_aa(arr, CAMERA_OUT_H, CAMERA_OUT_W, _cache=self._resize_cache)
         return (resized / self.max_distance - 0.5).astype(np.float32)
 
     def push_and_get(self, depth_58x87: np.ndarray) -> np.ndarray:

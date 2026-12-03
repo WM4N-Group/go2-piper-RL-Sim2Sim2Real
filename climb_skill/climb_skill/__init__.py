@@ -20,8 +20,12 @@ from .contract import (
     DEFAULT_ISAAC_USD,
     DEFAULT_MUJOCO_DIR,
     DEFAULT_POLICY_DIR,
+    DEPTH_GRU_HIDDEN_SIZE,
+    DEPTH_LATENT_DIM,
     DEPTH_MAX_DIST,
+    DEPTH_OUT_DIM,
     DEPTH_UPDATE_DECIMATION,
+    DEPTH_YAW_DIM,
     DT,
     EFFORT_LIMIT,
     FOOT_BODIES,
@@ -37,7 +41,7 @@ from .contract import (
     SATURATION_EFFORT,
     VELOCITY_LIMIT,
 )
-from .depth import DepthProcessor, make_ray_scale, overlay_depth_pip
+from .depth import DepthProcessor, bicubic_resize_aa, make_ray_scale, overlay_depth_pip
 from .skill import ClimbConfig, ClimbSkill, ClimbState, wrap_to_pi
 
 __all__ = [
@@ -64,8 +68,12 @@ __all__ = [
     "DEFAULT_ISAAC_USD",
     "DEFAULT_MUJOCO_DIR",
     "DEFAULT_POLICY_DIR",
+    "DEPTH_GRU_HIDDEN_SIZE",
+    "DEPTH_LATENT_DIM",
     "DEPTH_MAX_DIST",
+    "DEPTH_OUT_DIM",
     "DEPTH_UPDATE_DECIMATION",
+    "DEPTH_YAW_DIM",
     "DT",
     "DepthProcessor",
     "EFFORT_LIMIT",
@@ -81,6 +89,7 @@ __all__ = [
     "NUM_PROP",
     "SATURATION_EFFORT",
     "VELOCITY_LIMIT",
+    "bicubic_resize_aa",
     "make_ray_scale",
     "overlay_depth_pip",
     "wrap_to_pi",

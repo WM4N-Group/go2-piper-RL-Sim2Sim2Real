@@ -1,4 +1,7 @@
-"""Clean, simulator-agnostic ClimbSkill wrapper for Go2 + Standard PiPER visual stair climbing."""
+"""Clean, simulator-agnostic ClimbSkill wrapper for Go2 + Standard PiPER visual stair climbing.
+
+Supports pure ONNX Runtime inference (zero PyTorch required) as well as TorchScript JIT.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -6,15 +9,17 @@ import math
 from pathlib import Path
 
 import numpy as np
-import torch
 
 from .contract import (
     ACTION_CLIP,
     ACTION_SCALE,
+    CAMERA_OUT_H,
+    CAMERA_OUT_W,
     CMD_VX_MAX,
     CMD_VX_MIN,
     DEFAULT_CMD_VX,
     DEFAULT_POLICY_DIR,
+    DEPTH_GRU_HIDDEN_SIZE,
     DEPTH_UPDATE_DECIMATION,
     EFFORT_LIMIT,
     HOME_ARM,
@@ -64,7 +69,9 @@ class ClimbSkill:
     """Self-contained visual stair-climbing skill for Go2 + Standard PiPER.
 
     Usage:
-        skill = ClimbSkill()
+        skill = ClimbSkill()                  # auto-selects pure ONNX on CPU (zero PyTorch)
+        skill = ClimbSkill(backend="onnx")    # explicit pure ONNX Runtime (policy.onnx + depth_latest.onnx)
+        skill = ClimbSkill(backend="jit")     # TorchScript JIT (policy.pt + depth_latest.pt)
         skill.reset()
         skill.set_speed(0.45)
         leg_q_target, arm_q_target, info = skill.step(state, depth_raw_60x106)
@@ -74,18 +81,78 @@ class ClimbSkill:
         self,
         policy_dir: Path | str = DEFAULT_POLICY_DIR,
         cfg: ClimbConfig | None = None,
+        backend: str = "auto",
         device: str = "cpu",
     ):
         self.policy_dir = Path(policy_dir)
         self.cfg = cfg if cfg is not None else ClimbConfig()
-        self.device = torch.device(device)
+        if self.cfg.depth_update_decimation < 1:
+            raise ValueError(f"depth_update_decimation must be >= 1, got {self.cfg.depth_update_decimation}")
+        if self.cfg.depth_lag_frames < 0:
+            raise ValueError(f"depth_lag_frames must be >= 0, got {self.cfg.depth_lag_frames}")
+        self.device_str = str(device)
 
-        self.policy = torch.jit.load(str(self.policy_dir / "policy.pt"), map_location=self.device).eval()
-        self.depth_encoder = torch.jit.load(
-            str(self.policy_dir / "depth_latest.pt"), map_location=self.device
-        ).eval()
+        policy_onnx = self.policy_dir / "policy.onnx"
+        depth_onnx = self.policy_dir / "depth_latest.onnx"
+        policy_jit = self.policy_dir / "policy.pt"
+        depth_jit = self.policy_dir / "depth_latest.pt"
+
+        if backend == "auto":
+            if self.device_str.startswith("cuda"):
+                backend = "jit"
+            else:
+                try:
+                    import onnxruntime as ort  # noqa: F401
+
+                    backend = "onnx" if (policy_onnx.is_file() and depth_onnx.is_file()) else "jit"
+                except ImportError:
+                    backend = "jit"
+
+        self.backend_name = backend
+        self._torch = None
+        self.device = None
+        self.policy = None
+        self.depth_encoder = None
+        self._policy_sess = None
+        self._depth_sess = None
+
+        if backend == "onnx":
+            import onnxruntime as ort
+
+            if not policy_onnx.is_file():
+                raise FileNotFoundError(f"Missing ONNX policy: {policy_onnx}")
+            if not depth_onnx.is_file():
+                raise FileNotFoundError(f"Missing ONNX depth encoder: {depth_onnx}")
+            options = ort.SessionOptions()
+            options.intra_op_num_threads = 1
+            options.inter_op_num_threads = 1
+            self._policy_sess = ort.InferenceSession(
+                str(policy_onnx), sess_options=options, providers=["CPUExecutionProvider"]
+            )
+            self._depth_sess = ort.InferenceSession(
+                str(depth_onnx), sess_options=options, providers=["CPUExecutionProvider"]
+            )
+            self._depth_in_names = [i.name for i in self._depth_sess.get_inputs()]
+            if self._depth_in_names != ["depth_image", "proprioception", "h_in"]:
+                raise ValueError(
+                    f"Unexpected depth_latest.onnx inputs {self._depth_in_names}; "
+                    "expected ['depth_image', 'proprioception', 'h_in']"
+                )
+        elif backend == "jit":
+            import torch
+
+            if not policy_jit.is_file():
+                raise FileNotFoundError(f"Missing TorchScript policy: {policy_jit}")
+            if not depth_jit.is_file():
+                raise FileNotFoundError(f"Missing TorchScript depth encoder: {depth_jit}")
+            self._torch = torch
+            self.device = torch.device(self.device_str)
+            self.policy = torch.jit.load(str(policy_jit), map_location=self.device).eval()
+            self.depth_encoder = torch.jit.load(str(depth_jit), map_location=self.device).eval()
+        else:
+            raise ValueError(f"Unsupported backend: {backend!r} (expected 'auto', 'onnx', or 'jit')")
+
         self.depth_processor = DepthProcessor(lag_frames=self.cfg.depth_lag_frames)
-
         self._dummy_scan = np.zeros(NUM_SCAN, dtype=np.float32)
         self._dummy_priv_explicit = np.zeros(NUM_PRIV_EXPLICIT, dtype=np.float32)
         self._dummy_priv_latent = np.zeros(NUM_PRIV_LATENT, dtype=np.float32)
@@ -98,11 +165,15 @@ class ClimbSkill:
         self._action_history = np.zeros((8, 12), dtype=np.float32)
         self._prev_contact = np.zeros(4, dtype=bool)
         self._has_prev_contact = False
-        self._depth_latent: torch.Tensor | None = None
+        self._depth_latent: np.ndarray | None = None
+        self._depth_latent_t = None
+        self._depth_h = np.zeros((1, 1, DEPTH_GRU_HIDDEN_SIZE), dtype=np.float32)
         self._yaw_pred = np.zeros(2, dtype=np.float32)
         self.depth_processor.reset()
-        if hasattr(self.depth_encoder, "depth_encoder"):
-            self.depth_encoder.depth_encoder.hidden_states = torch.zeros(1, 0, 512, device=self.device)
+        if self.backend_name == "jit" and hasattr(self.depth_encoder, "depth_encoder"):
+            self.depth_encoder.depth_encoder.hidden_states = self._torch.zeros(
+                1, 0, DEPTH_GRU_HIDDEN_SIZE, device=self.device
+            )
 
     def set_speed(self, vx: float) -> float:
         """Set forward stair-climbing speed command in [0.3, 0.6] m/s."""
@@ -121,6 +192,51 @@ class ClimbSkill:
         max_eff = np.clip(SATURATION_EFFORT * (1.0 - qd / VELOCITY_LIMIT), 0.0, EFFORT_LIMIT)
         min_eff = np.clip(SATURATION_EFFORT * (-1.0 - qd / VELOCITY_LIMIT), -EFFORT_LIMIT, 0.0)
         return np.clip(tau_cmd, min_eff, max_eff).astype(np.float32)
+
+    def _run_depth_encoder(self, d_lagged: np.ndarray, obs_prop: np.ndarray) -> None:
+        if self.backend_name == "onnx":
+            out, h_out = self._depth_sess.run(
+                ["depth_latent_and_yaw", "h_out"],
+                {
+                    "depth_image": d_lagged[None, ...].astype(np.float32, copy=False),
+                    "proprioception": obs_prop[None, ...].astype(np.float32, copy=False),
+                    "h_in": self._depth_h,
+                },
+            )
+            self._depth_h = np.asarray(h_out, dtype=np.float32)
+            out_np = np.asarray(out, dtype=np.float32)
+            self._depth_latent = out_np[:, :-2].copy()
+            self._yaw_pred = out_np[0, -2:].copy()
+        else:
+            d_t = self._torch.from_numpy(d_lagged)[None, ...].to(self.device)
+            p_t = self._torch.from_numpy(obs_prop)[None, ...].to(self.device)
+            with self._torch.inference_mode():
+                out = self.depth_encoder(d_t, p_t)
+                self._depth_latent_t = out[:, :-2]
+                self._depth_latent = self._depth_latent_t.detach().cpu().numpy().astype(np.float32)
+                self._yaw_pred = out[0, -2:].detach().cpu().numpy().astype(np.float32)
+
+    def _run_policy(self, obs_819: np.ndarray) -> np.ndarray:
+        if self.backend_name == "onnx":
+            out = self._policy_sess.run(
+                None,
+                {
+                    "obs": obs_819[None, :].astype(np.float32, copy=False),
+                    "scandots_latent": self._depth_latent,
+                },
+            )[0][0]
+            return np.asarray(out, dtype=np.float32)
+        with self._torch.inference_mode():
+            out = (
+                self.policy(
+                    self._torch.from_numpy(obs_819)[None, ...].to(self.device),
+                    self._depth_latent_t,
+                )[0]
+                .detach()
+                .cpu()
+                .numpy()
+            )
+            return np.asarray(out, dtype=np.float32)
 
     def step(
         self,
@@ -175,15 +291,14 @@ class ClimbSkill:
                 raise ValueError("depth_image must be provided on step 0 and every 5 control steps (10 Hz).")
             if depth_is_preprocessed:
                 proc_d = np.asarray(depth_image, dtype=np.float32)
+                if proc_d.shape != (CAMERA_OUT_H, CAMERA_OUT_W) or not np.isfinite(proc_d).all():
+                    raise ValueError(
+                        f"Preprocessed depth_image must be finite ({CAMERA_OUT_H}, {CAMERA_OUT_W}), got {proc_d.shape}"
+                    )
             else:
                 proc_d = self.depth_processor.preprocess(depth_image, is_zplane=depth_is_zplane)
             d_lagged = self.depth_processor.push_and_get(proc_d)
-            d_t = torch.from_numpy(d_lagged)[None, ...].to(self.device)
-            p_t = torch.from_numpy(obs_prop)[None, ...].to(self.device)
-            with torch.inference_mode():
-                out = self.depth_encoder(d_t, p_t)
-                self._depth_latent = out[:, :-2]
-                self._yaw_pred = out[0, -2:].detach().cpu().numpy().astype(np.float32)
+            self._run_depth_encoder(d_lagged, obs_prop)
             depth_updated = True
 
         obs_for_policy = obs_prop.copy()
@@ -199,14 +314,7 @@ class ClimbSkill:
         )
         obs_819 = np.clip(obs_819, -OBS_CLIP, OBS_CLIP).astype(np.float32)
 
-        with torch.inference_mode():
-            raw_action = (
-                self.policy(torch.from_numpy(obs_819)[None, ...].to(self.device), self._depth_latent)[0]
-                .detach()
-                .cpu()
-                .numpy()
-                .astype(np.float32)
-            )
+        raw_action = self._run_policy(obs_819)
 
         # Update 10-frame history buffer with yaw slots zeroed (exact IsaacLab contract)
         if self._step_count <= 1:
@@ -227,6 +335,7 @@ class ClimbSkill:
         self._step_count += 1
         info = dict(
             step=self._step_count,
+            backend=self.backend_name,
             cmd_vx=self._cmd_vx,
             depth_updated=depth_updated,
             yaw_pred=self._yaw_pred.tolist(),
